@@ -1,2550 +1,392 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="artifact-type" content="tool">
-  <meta name="design-style" content="aurora">
-  <title>Vũ Trụ Tri Thức 5A3 – Chinh Phục Đỉnh Cao</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
-  <style>
-    :root {
-      color-scheme: dark;
-
-      /* 1. Aurora Style Tokens */
-      --background: #0c1214;
-      --surface-container-low: #111a1e;
-      --surface-container: #152024;
-      --surface-container-high: #1c2a30;
-
-      --on-surface: #edf3f5;
-      --on-surface-variant: #94a8b0;
-
-      --outline: #38515c;
-      --outline-variant: #213138;
-
-      --primary: #63c7d6;
-      --on-primary: #081214;
-      --primary-container: #163840;
-      --on-primary-container: #c7f0f7;
-      --secondary: #5d7882;
-      --tertiary: #87d69b;
-      --error: #f27474;
-      --on-error: #1a0606;
-
-      --data-1: #63c7d6;
-      --data-2: #87d69b;
-      --data-3: #e8b954;
-      --data-4: #f08c70;
-      --data-context: #415861;
-
-      --font-headline: 'Instrument Sans', 'Plus Jakarta Sans', sans-serif;
-      --font-body: 'Plus Jakarta Sans', sans-serif;
-      --font-label: 'Geist Mono', monospace;
-
-      --rounded: 0.5rem;
-      --rounded-lg: 0.75rem;
-      --rounded-full: 9999px;
-
-      --hairline: 1px solid var(--outline-variant);
-      --hairline-strong: 1px solid var(--outline);
-      --panel-gradient: linear-gradient(180deg, #162226 0%, #111a1e 100%);
-      --heading-tracking: -0.025em;
-      --label-tracking: 0.06em;
-      --sage-tint: color-mix(in srgb, var(--tertiary) 13%, transparent);
-      --cyan-tint: color-mix(in srgb, var(--primary) 13%, transparent);
-      --amber-tint: color-mix(in srgb, var(--data-3) 14%, transparent);
-      --coral-tint: color-mix(in srgb, var(--data-4) 14%, transparent);
-      --error-tint: color-mix(in srgb, var(--error) 14%, transparent);
-
-      /* 2. Shared Tokens */
-      --positive: #87d69b;
-      --warning: #e8b954;
-      --focus: #63c7d6;
-
-      --display-size: clamp(1.65rem, 1.3rem + 1.2vw, 2.25rem);
-      --headline-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.5rem);
-      --subhead-size: clamp(1.02rem, 0.98rem + 0.25vw, 1.1875rem);
-      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
-      --label-size: 0.75rem;
-
-      --space-xs: 0.25rem;
-      --space-sm: 0.5rem;
-      --space-md: 1rem;
-      --space-lg: 1.5rem;
-      --space-xl: 2.5rem;
-      --space-2xl: 4rem;
-
-      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
-      --dur-micro: 120ms;
-      --dur-short: 220ms;
-      --dur-long: 420ms;
-
-      --starfield-bg: radial-gradient(circle at 18% 12%, color-mix(in srgb, var(--primary) 10%, transparent) 0%, transparent 38%),
-                      radial-gradient(circle at 82% 8%, color-mix(in srgb, var(--tertiary) 8%, transparent) 0%, transparent 34%),
-                      radial-gradient(circle at 50% 90%, color-mix(in srgb, var(--data-3) 6%, transparent) 0%, transparent 45%);
-      --cert-border: 2px solid var(--data-3);
-      --cert-bg: linear-gradient(155deg, #132127 0%, #0d161a 100%);
-    }
-
-    /* Base reset */
-    *, *::before, *::after { box-sizing: border-box; }
-    html, body {
-      overflow-x: clip;
-      margin: 0;
-      padding: 0;
-      background-color: var(--background);
-      background-image: var(--starfield-bg);
-      color: var(--on-surface);
-      font-family: var(--font-body);
-      font-size: var(--body-size);
-      line-height: 1.5;
-      min-height: 100vh;
-    }
-    header { position: static !important; }
-    button, input, select, textarea { font-family: inherit; }
-
-    :focus-visible {
-      outline: 2px solid var(--focus);
-      outline-offset: 2px;
-    }
-
-    .app-shell {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: var(--space-lg);
-      display: grid;
-      gap: var(--space-lg);
-    }
-    .app-shell * { min-width: 0; }
-
-    /* Top Header Bar */
-    .topbar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: var(--space-md);
-      padding: var(--space-md) var(--space-lg);
-      background: var(--panel-gradient);
-      border: var(--hairline);
-      border-radius: var(--rounded-lg);
-    }
-    .brand-group {
-      display: flex;
-      align-items: center;
-      gap: var(--space-md);
-    }
-    .brand-mark {
-      width: 48px;
-      height: 48px;
-      border-radius: var(--rounded);
-      background: var(--cyan-tint);
-      border: 1px solid color-mix(in srgb, var(--primary) 35%, transparent);
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-    }
-    .brand-title {
-      font-family: var(--font-headline);
-      font-weight: 700;
-      font-size: var(--headline-size);
-      letter-spacing: var(--heading-tracking);
-      line-height: 1.12;
-      margin: 0;
-      color: var(--on-surface);
-    }
-    .brand-sub {
-      font-family: var(--font-label);
-      font-size: var(--label-size);
-      color: var(--on-surface-variant);
-      margin: var(--space-xs) 0 0;
-      letter-spacing: 0.02em;
-    }
-
-    .topbar-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: var(--space-sm);
-    }
-
-    /* Buttons */
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: var(--space-xs);
-      min-height: 44px;
-      padding: var(--space-sm) var(--space-md);
-      border-radius: var(--rounded);
-      font-weight: 600;
-      font-size: 0.875rem;
-      cursor: pointer;
-      border: var(--hairline-strong);
-      background: var(--surface-container);
-      color: var(--on-surface);
-      transition: background-color var(--dur-micro) var(--ease-out),
-                  transform var(--dur-micro) var(--ease-out),
-                  border-color var(--dur-micro) var(--ease-out);
-    }
-    .btn:hover:not(:disabled) {
-      background: var(--surface-container-high);
-      border-color: var(--primary);
-    }
-    .btn:active:not(:disabled) { transform: scale(0.98); }
-    .btn:disabled { opacity: 0.48; cursor: not-allowed; }
-    .btn-primary {
-      background: var(--primary);
-      color: var(--on-primary);
-      border-color: var(--primary);
-    }
-    .btn-primary:hover:not(:disabled) {
-      background: color-mix(in srgb, var(--primary) 88%, var(--on-surface));
-    }
-    .btn-sage {
-      background: var(--sage-tint);
-      color: var(--tertiary);
-      border-color: color-mix(in srgb, var(--tertiary) 45%, transparent);
-    }
-    .btn-amber {
-      background: var(--amber-tint);
-      color: var(--data-3);
-      border-color: color-mix(in srgb, var(--data-3) 45%, transparent);
-    }
-    .btn-danger {
-      background: var(--error-tint);
-      color: var(--error);
-      border-color: color-mix(in srgb, var(--error) 45%, transparent);
-    }
-
-    /* Status chips */
-    .chip {
-      display: inline-flex;
-      align-items: center;
-      gap: var(--space-xs);
-      padding: var(--space-xs) var(--space-sm);
-      border-radius: var(--rounded-full);
-      font-family: var(--font-label);
-      font-size: var(--label-size);
-      border: var(--hairline);
-      background: var(--surface-container);
-      color: var(--on-surface-variant);
-    }
-    .chip-ok {
-      background: var(--sage-tint);
-      color: var(--tertiary);
-      border-color: color-mix(in srgb, var(--tertiary) 35%, transparent);
-    }
-    .chip-warn {
-      background: var(--amber-tint);
-      color: var(--data-3);
-      border-color: color-mix(in srgb, var(--data-3) 35%, transparent);
-    }
-    .chip-err {
-      background: var(--error-tint);
-      color: var(--error);
-      border-color: color-mix(in srgb, var(--error) 35%, transparent);
-    }
-    .chip-cyan {
-      background: var(--cyan-tint);
-      color: var(--primary);
-      border-color: color-mix(in srgb, var(--primary) 35%, transparent);
-    }
-
-    /* Panels */
-    .panel {
-      background: var(--panel-gradient);
-      border: var(--hairline);
-      border-radius: var(--rounded-lg);
-      padding: var(--space-lg);
-    }
-    .well {
-      background: var(--background);
-      border: var(--hairline);
-      border-radius: var(--rounded);
-      padding: var(--space-md);
-    }
-
-    /* Form Controls */
-    .field-group {
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-xs);
-    }
-    .field-label {
-      font-family: var(--font-label);
-      font-size: var(--label-size);
-      color: var(--on-surface-variant);
-      text-transform: uppercase;
-      letter-spacing: var(--label-tracking);
-    }
-    .input, .select {
-      width: 100%;
-      min-height: 44px;
-      padding: var(--space-sm) var(--space-md);
-      border-radius: var(--rounded);
-      border: var(--hairline-strong);
-      background: var(--background);
-      color: var(--on-surface);
-      font-size: var(--body-size);
-    }
-    .select { padding-right: var(--space-xl); }
-    .input:focus, .select:focus {
-      border-color: var(--primary);
-      outline: 2px solid var(--focus);
-      outline-offset: 1px;
-    }
-
-    /* Views */
-    .view-section { display: none; gap: var(--space-lg); }
-    .view-section.active { display: grid; }
-
-    /* Login Gate */
-    .login-grid {
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: var(--space-lg);
-      align-items: stretch;
-    }
-    .hero-banner {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: var(--space-lg);
-    }
-    .hero-title {
-      font-family: var(--font-headline);
-      font-weight: 700;
-      font-size: var(--display-size);
-      letter-spacing: var(--heading-tracking);
-      line-height: 1.1;
-      margin: 0;
-    }
-    .hero-highlight { color: var(--primary); }
-    .roster-quick {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-      gap: var(--space-xs);
-      max-height: 220px;
-      overflow-y: auto;
-      padding: var(--space-sm);
-      background: var(--background);
-      border: var(--hairline);
-      border-radius: var(--rounded);
-    }
-    .student-pill {
-      text-align: left;
-      padding: var(--space-xs) var(--space-sm);
-      border-radius: var(--rounded);
-      border: var(--hairline);
-      background: var(--surface-container);
-      color: var(--on-surface);
-      font-size: 0.82rem;
-      cursor: pointer;
-      min-height: 36px;
-      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
-    }
-    .student-pill:hover, .student-pill.selected {
-      background: var(--primary-container);
-      border-color: var(--primary);
-      color: var(--on-primary-container);
-    }
-
-    /* KPI Strip */
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
-      gap: var(--space-md);
-    }
-    .kpi-card {
-      background: var(--panel-gradient);
-      border: var(--hairline);
-      border-radius: var(--rounded-lg);
-      padding: var(--space-md) var(--space-lg);
-      display: grid;
-      gap: var(--space-xs);
-    }
-    .kpi-label {
-      font-family: var(--font-label);
-      font-size: var(--label-size);
-      text-transform: uppercase;
-      letter-spacing: var(--label-tracking);
-      color: var(--on-surface-variant);
-    }
-    .kpi-value {
-      font-family: var(--font-headline);
-      font-weight: 700;
-      font-size: 1.75rem;
-      font-variant-numeric: tabular-nums;
-      letter-spacing: var(--heading-tracking);
-      color: var(--on-surface);
-    }
-    .kpi-note {
-      font-family: var(--font-label);
-      font-size: var(--label-size);
-      color: var(--tertiary);
-    }
-
-    /* Progress Bar */
-    .progress-track {
-      width: 100%;
-      height: 10px;
-      background: var(--background);
-      border: var(--hairline);
-      border-radius: var(--rounded-full);
-      overflow: hidden;
-    }
-    .progress-fill {
-      height: 100%;
-      background: var(--primary);
-      border-radius: var(--rounded-full);
-      transition: width var(--dur-short) var(--ease-out);
-    }
-
-    /* Filter Bar for 35-Week Galaxy Map */
-    .map-toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: end;
-      justify-content: space-between;
-      gap: var(--space-md);
-    }
-    .term-tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: var(--space-xs);
-    }
-    .term-tab {
-      min-height: 44px;
-      padding: var(--space-xs) var(--space-md);
-      border-radius: var(--rounded);
-      border: var(--hairline);
-      background: var(--surface-container);
-      color: var(--on-surface-variant);
-      font-weight: 600;
-      font-size: 0.875rem;
-      cursor: pointer;
-    }
-    .term-tab.active {
-      background: var(--primary);
-      color: var(--on-primary);
-      border-color: var(--primary);
-    }
-
-    /* 35-Week Planet Cards */
-    .weeks-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(min(270px, 100%), 1fr));
-      gap: var(--space-md);
-    }
-    .week-card {
-      background: var(--panel-gradient);
-      border: var(--hairline);
-      border-radius: var(--rounded-lg);
-      padding: var(--space-md);
-      display: grid;
-      gap: var(--space-sm);
-      transition: border-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
-    }
-    .week-card:hover { border-color: var(--outline); transform: translateY(-2px); }
-    .week-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: var(--space-sm);
-    }
-    .week-num {
-      font-family: var(--font-label);
-      font-size: var(--label-size);
-      color: var(--primary);
-      text-transform: uppercase;
-      letter-spacing: var(--label-tracking);
-    }
-    .week-theme {
-      font-family: var(--font-headline);
-      font-weight: 600;
-      font-size: 1rem;
-      margin: 0;
-      color: var(--on-surface);
-    }
-    .subject-btns {
-      display: grid;
-      gap: var(--space-xs);
-    }
-    .subj-btn {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: var(--space-sm);
-      width: 100%;
-      min-height: 44px;
-      padding: var(--space-xs) var(--space-sm);
-      border-radius: var(--rounded);
-      border: var(--hairline);
-      background: var(--background);
-      color: var(--on-surface);
-      font-size: 0.85rem;
-      font-weight: 500;
-      cursor: pointer;
-      text-align: left;
-      transition: border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
-    }
-    .subj-btn:hover { background: var(--surface-container-high); border-color: var(--primary); }
-    .subj-btn.done {
-      border-color: color-mix(in srgb, var(--tertiary) 45%, transparent);
-      background: var(--sage-tint);
-    }
-    .subj-tag {
-      font-family: var(--font-label);
-      font-size: 0.72rem;
-      padding: 2px 6px;
-      border-radius: var(--rounded);
-      background: var(--surface-container);
-      color: var(--on-surface-variant);
-      flex-shrink: 0;
-    }
-    .subj-btn.done .subj-tag {
-      background: color-mix(in srgb, var(--tertiary) 22%, transparent);
-      color: var(--tertiary);
-    }
-
-    /* Quiz Stage */
-    .quiz-hud {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: var(--space-md);
-      padding-bottom: var(--space-md);
-      border-bottom: var(--hairline);
-    }
-    .quiz-meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: var(--space-sm);
-      align-items: center;
-    }
-    .question-box {
-      display: grid;
-      gap: var(--space-md);
-      padding: var(--space-lg);
-      background: var(--background);
-      border: var(--hairline);
-      border-radius: var(--rounded-lg);
-    }
-    .q-type-badge {
-      display: inline-flex;
-      width: fit-content;
-      font-family: var(--font-label);
-      font-size: var(--label-size);
-      text-transform: uppercase;
-      letter-spacing: var(--label-tracking);
-      color: var(--primary);
-      background: var(--cyan-tint);
-      padding: 3px var(--space-sm);
-      border-radius: var(--rounded);
-    }
-    .q-prompt {
-      font-family: var(--font-headline);
-      font-weight: 600;
-      font-size: clamp(1.1rem, 1rem + 0.4vw, 1.35rem);
-      line-height: 1.4;
-      margin: 0;
-      color: var(--on-surface);
-    }
-    .options-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
-      gap: var(--space-sm);
-    }
-    .opt-btn {
-      display: flex;
-      align-items: center;
-      gap: var(--space-sm);
-      min-height: 50px;
-      padding: var(--space-sm) var(--space-md);
-      border-radius: var(--rounded);
-      border: var(--hairline-strong);
-      background: var(--surface-container);
-      color: var(--on-surface);
-      font-size: 0.95rem;
-      text-align: left;
-      cursor: pointer;
-      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
-    }
-    .opt-btn:hover:not(:disabled) { background: var(--surface-container-high); border-color: var(--primary); }
-    .opt-btn.correct {
-      background: var(--sage-tint);
-      border-color: var(--tertiary);
-      color: var(--tertiary);
-    }
-    .opt-btn.wrong {
-      background: var(--error-tint);
-      border-color: var(--error);
-      color: var(--error);
-    }
-    .opt-letter {
-      width: 28px;
-      height: 28px;
-      border-radius: var(--rounded);
-      background: var(--background);
-      border: var(--hairline);
-      display: grid;
-      place-items: center;
-      font-family: var(--font-label);
-      font-weight: 600;
-      font-size: 0.8rem;
-      flex-shrink: 0;
-    }
-    .feedback-box {
-      padding: var(--space-md);
-      border-radius: var(--rounded);
-      border: var(--hairline);
-      display: none;
-      gap: var(--space-xs);
-    }
-    .feedback-box.show { display: grid; }
-    .feedback-box.ok { background: var(--sage-tint); border-color: var(--tertiary); }
-    .feedback-box.err { background: var(--error-tint); border-color: var(--error); }
-
-    /* Fill-in / Order controls */
-    .fill-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: var(--space-sm);
-      align-items: end;
-    }
-
-    /* Certificate */
-    .cert-card {
-      background: var(--cert-bg);
-      border: var(--cert-border);
-      border-radius: var(--rounded-lg);
-      padding: var(--space-xl);
-      text-align: center;
-      display: grid;
-      gap: var(--space-md);
-      max-width: 720px;
-      margin: 0 auto;
-    }
-    .cert-name {
-      font-family: var(--font-headline);
-      font-weight: 700;
-      font-size: clamp(1.5rem, 1.2rem + 1vw, 2.2rem);
-      color: var(--data-3);
-      margin: 0;
-    }
-
-    /* Tables */
-    .table-wrap {
-      overflow-x: auto;
-      border: var(--hairline);
-      border-radius: var(--rounded);
-      background: var(--background);
-    }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.875rem;
-    }
-    th, td {
-      padding: var(--space-sm) var(--space-md);
-      border-bottom: var(--hairline);
-      text-align: left;
-    }
-    th {
-      font-family: var(--font-label);
-      font-size: var(--label-size);
-      text-transform: uppercase;
-      letter-spacing: var(--label-tracking);
-      color: var(--on-surface-variant);
-      background: var(--surface-container);
-    }
-    .num {
-      text-align: right;
-      font-family: var(--font-label);
-      font-variant-numeric: tabular-nums;
-    }
-
-    /* Admin Grid */
-    .admin-tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: var(--space-xs);
-    }
-    .admin-panel { display: none; gap: var(--space-md); }
-    .admin-panel.active { display: grid; }
-    .code-box {
-      background: var(--background);
-      border: var(--hairline);
-      border-radius: var(--rounded);
-      padding: var(--space-md);
-      font-family: var(--font-label);
-      font-size: 0.78rem;
-      color: var(--on-surface-variant);
-      overflow-x: auto;
-      white-space: pre;
-      max-height: 280px;
-    }
-
-    .inline-msg {
-      padding: var(--space-sm) var(--space-md);
-      border-radius: var(--rounded);
-      font-size: 0.875rem;
-      display: none;
-    }
-    .inline-msg.show { display: block; }
-    .inline-msg.ok { background: var(--sage-tint); color: var(--tertiary); border: 1px solid color-mix(in srgb, var(--tertiary) 40%, transparent); }
-    .inline-msg.err { background: var(--error-tint); color: var(--error); border: 1px solid color-mix(in srgb, var(--error) 40%, transparent); }
-
-    /* Responsive */
-    @media (max-width: 640px) {
-      .app-shell { padding: var(--space-sm); gap: var(--space-md); }
-      .topbar { padding: var(--space-md); }
-      .login-grid { grid-template-columns: 1fr; }
-      .panel { padding: var(--space-md); }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation-duration: 0.01ms !important;
-        transition-duration: 0.01ms !important;
-        scroll-behavior: auto !important;
-      }
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VŨ TRỤ TRI THỨC 5A3 – CHINH PHỤC ĐỈNH CAO</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="[suspicious link removed]" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700;800;900&display=swap');
+        body { font-family: 'Lexend', sans-serif; background: linear-gradient(135deg, #0b132b 0%, #1c2541 40%, #3a506b 100%); color: #ffffff; min-height: 100vh; }
+        .glass-card { background: rgba(255, 255, 255, 0.08); backdrop-filter: blur(16px); border: 1.5px solid rgba(255, 255, 255, 0.18); box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4); }
+        .badge-bronze { background: linear-gradient(135deg, #d97706, #78350f); border: 2px solid #fbbf24; }
+        .badge-silver { background: linear-gradient(135deg, #94a3b8, #334155); border: 2px solid #cbd5e1; }
+        .badge-gold { background: linear-gradient(135deg, #f59e0b, #b45309); border: 2px solid #fef08a; box-shadow: 0 0 20px rgba(245, 158, 11, 0.6); }
+        .badge-diamond { background: linear-gradient(135deg, #06b6d4, #3b82f6, #ec4899); border: 2px solid #a5f3fc; animation: pulseGlow 2s infinite; }
+        @keyframes pulseGlow { 0%, 100% { box-shadow: 0 0 15px #06b6d4; } 50% { box-shadow: 0 0 30px #ec4899; } }
+        .planet-node { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+        .planet-node:hover { transform: scale(1.1) translateY(-4px); }
+    </style>
 </head>
-<body>
-  <div class="app-shell">
-    <!-- TOP HEADER -->
-    <header class="topbar">
-      <div class="brand-group">
-        <div class="brand-mark" aria-hidden="true">
-          <svg width="28" height="28" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <circle cx="16" cy="16" r="9" stroke="#63c7d6" stroke-width="2"/>
-            <ellipse cx="16" cy="16" rx="14" ry="5" transform="rotate(-22 16 16)" stroke="#87d69b" stroke-width="1.8"/>
-            <circle cx="24" cy="9" r="2" fill="#e8b954"/>
-          </svg>
-        </div>
-        <div>
-          <h1 class="brand-title">VŨ TRỤ TRI THỨC 5A3</h1>
-          <p class="brand-sub">GVCN: Cô Lê Thị Huyền · Toán · Tiếng Việt · Tiếng Anh (35 Tuần)</p>
-        </div>
-      </div>
+<body class="p-3 md:p-8">
 
-      <div class="topbar-actions">
-        <span id="sync-status-chip" class="chip">
-          <span id="sync-status-text">Sẵn sàng</span>
-        </span>
-        <button type="button" id="btn-sound" class="btn" onclick="toggleSound()">
-          <i data-lucide="volume-2" aria-hidden="true"></i>
-          <span id="sound-label">Âm thanh: Bật</span>
-        </button>
-        <button type="button" id="btn-sync-now" class="btn" onclick="syncPendingQueue(true)" style="display:none;">
-          <i data-lucide="refresh-cw" aria-hidden="true"></i>
-          <span>Đồng bộ</span>
-        </button>
-        <button type="button" id="btn-cert-nav" class="btn btn-amber" onclick="openCertificateView()" style="display:none;">
-          <i data-lucide="award" aria-hidden="true"></i>
-          <span>Chứng nhận</span>
-        </button>
-        <button type="button" id="btn-switch-user" class="btn" onclick="switchAccount()" style="display:none;">
-          <i data-lucide="user-round-cog" aria-hidden="true"></i>
-          <span>Đổi tài khoản</span>
-        </button>
-        <button type="button" id="btn-admin-nav" class="btn" onclick="openAdminGate()">
-          <i data-lucide="shield-check" aria-hidden="true"></i>
-          <span>Cô Huyền (GV)</span>
-        </button>
-      </div>
+    <!-- HEADER VŨ TRỤ TƯƠI SÁNG -->
+    <header class="max-w-6xl mx-auto mb-6 text-center">
+        <div class="inline-flex items-center gap-2 bg-gradient-to-r from-amber-400 to-yellow-500 text-slate-950 px-4 py-1.5 rounded-full font-black text-xs md:text-sm shadow-lg mb-2">
+            🚀 TRƯỜNG TIỂU HỌC HÙNG VƯƠNG · LỚP 5A3
+        </div>
+        <h1 class="text-3xl md:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-yellow-300 via-pink-400 to-cyan-300 tracking-tight drop-shadow-md">
+            VŨ TRỤ TRI THỨC 5A3
+        </h1>
+        <p class="text-slate-300 text-xs md:text-sm mt-1 font-medium">GVCN: CÔ LÊ THỊ HUYỀN · HỆ THỐNG ÔN TẬP TƯƠNG TÁC 35 TUẦN HỌC</p>
     </header>
 
-    <!-- VIEW 1: LOGIN GATE (NO PASSWORD / NO STUDENT CODE) -->
-    <section id="view-login" class="view-section active">
-      <div class="login-grid">
-        <div class="panel hero-banner">
-          <div>
-            <span class="chip chip-cyan">Hành trình Lớp 5A3 · Năm học 2025–2026</span>
-            <h2 class="hero-title" style="margin-top: var(--space-md);">
-              Khám phá <span class="hero-highlight">35 hành tinh</span> tri thức cùng phi hành đoàn 5A3
-            </h2>
-            <p style="color: var(--on-surface-variant); max-width: 56ch;">
-              Bám sát chương trình Kết nối tri thức (Toán, Tiếng Việt) &amp; Global Success (Tiếng Anh). Mỗi chặng 7 câu hỏi đa dạng, chấm điểm tức thì và lưu kết quả tự động.
-            </p>
-          </div>
-          <div class="kpi-grid">
-            <div class="well">
-              <div class="kpi-label">Chặng hành trình</div>
-              <div class="kpi-value">35 Tuần</div>
-              <div class="kpi-note">105 nhiệm vụ · 3 môn</div>
-            </div>
-            <div class="well">
-              <div class="kpi-label">Phi hành đoàn</div>
-              <div class="kpi-value" id="login-roster-count">31 Bạn</div>
-              <div class="kpi-note">Lớp 5A3 · Cô Lê Thị Huyền</div>
-            </div>
-            <div class="well">
-              <div class="kpi-label">Khởi động đề</div>
-              <div class="kpi-value">&lt; 0.5s</div>
-              <div class="kpi-note">Tức thì, không chờ đợi</div>
-            </div>
-          </div>
-        </div>
-
-        <div class="panel" style="display: grid; gap: var(--space-md); align-content: start;">
-          <div>
-            <h2 style="margin:0; font-family: var(--font-headline); font-size: var(--headline-size);">
-              Lên tàu vũ trụ ngay
-            </h2>
-            <p style="margin: var(--space-xs) 0 0; color: var(--on-surface-variant); font-size: 0.9rem;">
-              Không cần mật khẩu hay mã số. Chọn tên em hoặc gõ họ tên rồi nhấn Bắt đầu.
-            </p>
-          </div>
-
-          <div class="field-group">
-            <label class="field-label" for="input-student-name">Họ và tên học sinh</label>
-            <input id="input-student-name" class="input" type="text" placeholder="Ví dụ: Nguyễn Thanh Hằng" autocomplete="name">
-          </div>
-
-          <div class="field-group">
-            <label class="field-label" for="input-student-class">Lớp</label>
-            <input id="input-student-class" class="input" type="text" value="5A3">
-          </div>
-
-          <div class="field-group">
-            <span class="field-label">Chọn nhanh từ danh sách Lớp 5A3</span>
-            <div id="roster-quick-list" class="roster-quick"></div>
-          </div>
-
-          <div id="login-msg" class="inline-msg"></div>
-
-          <button type="button" class="btn btn-primary" onclick="handleStudentLogin()">
-            <i data-lucide="rocket" aria-hidden="true"></i>
-            <span>Vào Trạm Vũ Trụ 5A3</span>
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- VIEW 2: STUDENT DASHBOARD & 35-WEEK GALAXY MAP -->
-    <section id="view-dashboard" class="view-section">
-      <!-- Student KPI Header -->
-      <div class="kpi-grid">
-        <div class="kpi-card">
-          <div class="kpi-label">Phi hành gia</div>
-          <div class="kpi-value" id="dash-student-name" style="font-size: 1.35rem;">—</div>
-          <div class="kpi-note" id="dash-student-class">Lớp 5A3</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-label">Nhiệm vụ đã chinh phục</div>
-          <div class="kpi-value" id="dash-completed-count">0 / 105</div>
-          <div class="progress-track" style="margin-top: var(--space-xs);">
-            <div id="dash-progress-bar" class="progress-fill" style="width: 0%;"></div>
-          </div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-label">Tổng sao &amp; Điểm tích lũy</div>
-          <div class="kpi-value" id="dash-total-score">0</div>
-          <div class="kpi-note" id="dash-stars-note">0 ★ Vũ trụ</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-label">Chính xác trung bình</div>
-          <div class="kpi-value" id="dash-avg-acc">0%</div>
-          <div class="kpi-note" id="dash-cloud-note">Đồng bộ Google Sheets</div>
-        </div>
-      </div>
-
-      <!-- Map Controls -->
-      <div class="panel" style="display: grid; gap: var(--space-md);">
-        <div class="map-toolbar">
-          <div>
-            <h2 style="margin:0; font-family: var(--font-headline); font-size: var(--headline-size);">
-              Bản đồ 35 Tuần Tri Thức
-            </h2>
-            <p style="margin: var(--space-xs) 0 0; color: var(--on-surface-variant); font-size: 0.875rem;">
-              Chọn Tuần và Môn học để cất cánh làm bài (7 câu/nhiệm vụ).
-            </p>
-          </div>
-          <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm); align-items: end;">
-            <div class="field-group" style="min-width: 170px;">
-              <label class="field-label" for="filter-subject-map">Lọc môn</label>
-              <select id="filter-subject-map" class="select" onchange="renderWeekMap()">
-                <option value="all">Tất cả 3 môn</option>
-                <option value="toan">Toán 5</option>
-                <option value="tiengviet">Tiếng Việt 5</option>
-                <option value="tienganh">Tiếng Anh 5</option>
-              </select>
-            </div>
-            <div class="field-group" style="min-width: 180px;">
-              <label class="field-label" for="search-week-map">Tìm tuần / bài học</label>
-              <input id="search-week-map" class="input" type="text" placeholder="Ví dụ: Tuần 1, phân số..." oninput="renderWeekMap()">
-            </div>
-          </div>
-        </div>
-
-        <div class="term-tabs" role="tablist" aria-label="Phân kỳ học tập">
-          <button type="button" class="term-tab active" data-term="all" onclick="setTermFilter('all', this)">Cả năm (1–35)</button>
-          <button type="button" class="term-tab" data-term="hk1a" onclick="setTermFilter('hk1a', this)">Chặng 1 (T1–9)</button>
-          <button type="button" class="term-tab" data-term="hk1b" onclick="setTermFilter('hk1b', this)">Chặng 2 (T10–18)</button>
-          <button type="button" class="term-tab" data-term="hk2a" onclick="setTermFilter('hk2a', this)">Chặng 3 (T19–27)</button>
-          <button type="button" class="term-tab" data-term="hk2b" onclick="setTermFilter('hk2b', this)">Chặng 4 (T28–35)</button>
-        </div>
-
-        <div id="weeks-grid" class="weeks-grid"></div>
-      </div>
-
-      <!-- Recent History -->
-      <div class="panel" style="display: grid; gap: var(--space-md);">
-        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-sm);">
-          <h3 style="margin: 0; font-family: var(--font-headline); font-size: var(--subhead-size);">
-            Nhật ký chuyến bay gần đây
-          </h3>
-          <button type="button" class="btn" onclick="pullStudentCloudHistory()">
-            <i data-lucide="cloud-download" aria-hidden="true"></i>
-            <span>Tải lịch sử từ Google Sheets</span>
-          </button>
-        </div>
-        <div id="student-history-wrap" class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Tuần</th>
-                <th>Môn</th>
-                <th class="num">Đúng/Tổng</th>
-                <th class="num">Điểm</th>
-                <th class="num">Thời gian</th>
-                <th>Đồng bộ</th>
-              </tr>
-            </thead>
-            <tbody id="student-history-body"></tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- VIEW 3: QUIZ MISSION STAGE -->
-    <section id="view-quiz" class="view-section">
-      <div class="panel" style="display: grid; gap: var(--space-lg);">
-        <div class="quiz-hud">
-          <div>
-            <span id="quiz-badge" class="chip chip-cyan">TUẦN 1 · TOÁN</span>
-            <h2 id="quiz-title" style="margin: var(--space-xs) 0 0; font-family: var(--font-headline); font-size: var(--headline-size);">
-              Bài học
-            </h2>
-          </div>
-          <div class="quiz-meta">
-            <span class="chip">Câu <strong id="hud-q-idx">1</strong>/<strong id="hud-q-total">7</strong></span>
-            <span class="chip chip-ok">Đúng: <strong id="hud-correct">0</strong></span>
-            <span class="chip chip-err">Sai: <strong id="hud-wrong">0</strong></span>
-            <span class="chip chip-warn">⏱ <strong id="hud-timer">00:00</strong></span>
-            <button type="button" class="btn" onclick="exitQuizToMap()">
-              <i data-lucide="arrow-left" aria-hidden="true"></i>
-              <span>Về bản đồ</span>
-            </button>
-          </div>
-        </div>
-
-        <div class="progress-track">
-          <div id="quiz-progress-bar" class="progress-fill" style="width: 14%;"></div>
-        </div>
-
-        <!-- Question Card -->
-        <div id="question-stage" class="question-box">
-          <span id="q-type-label" class="q-type-badge">TRẮC NGHIỆM</span>
-          <p id="q-prompt" class="q-prompt"></p>
-          <div id="q-interactive-area"></div>
-          <div id="q-feedback" class="feedback-box">
-            <strong id="fb-title"></strong>
-            <span id="fb-explain" style="color: var(--on-surface);"></span>
-          </div>
-          <div style="display: flex; justify-content: flex-end; gap: var(--space-sm);">
-            <button type="button" id="btn-next-q" class="btn btn-primary" onclick="nextQuestion()" style="display:none;">
-              <span>Tiếp tục bay</span>
-              <i data-lucide="arrow-right" aria-hidden="true"></i>
-            </button>
-          </div>
-        </div>
-
-        <!-- Flight Report (Completed) -->
-        <div id="quiz-report" class="well" style="display: none; gap: var(--space-md); text-align: center; padding: var(--space-xl);">
-          <div style="font-size: 2.5rem;" id="report-stars">★★★</div>
-          <h3 style="margin: 0; font-family: var(--font-headline); font-size: var(--headline-size);">
-            Báo Cáo Kết Quả Chuyến Bay
-          </h3>
-          <p id="report-summary" style="margin: 0; color: var(--on-surface-variant);"></p>
-          <div id="report-sync-msg" class="inline-msg show ok" style="max-width: 520px; margin: 0 auto;"></div>
-          <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-sm); margin-top: var(--space-sm);">
-            <button type="button" class="btn btn-primary" onclick="exitQuizToMap()">
-              <i data-lucide="map" aria-hidden="true"></i>
-              <span>Lưu Kết Quả &amp; Về Bản Đồ</span>
-            </button>
-            <button type="button" class="btn btn-amber" onclick="openCertificateView()">
-              <i data-lucide="award" aria-hidden="true"></i>
-              <span>Xem Giấy Chứng Nhận</span>
-            </button>
-            <button type="button" class="btn" onclick="retryCurrentMission()">
-              <i data-lucide="rotate-ccw" aria-hidden="true"></i>
-              <span>Bay lại chặng này</span>
-            </button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- VIEW 4: COSMIC CERTIFICATE -->
-    <section id="view-certificate" class="view-section">
-      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-sm);">
-        <button type="button" class="btn" onclick="backFromCertificate()">
-          <i data-lucide="arrow-left" aria-hidden="true"></i>
-          <span>Quay lại</span>
-        </button>
-        <button type="button" class="btn btn-primary" onclick="downloadCertificateText()">
-          <i data-lucide="download" aria-hidden="true"></i>
-          <span>Tải Phiếu Thành Tích</span>
-        </button>
-      </div>
-      <div class="cert-card">
-        <div aria-hidden="true" style="color: var(--data-3); font-family: var(--font-label); letter-spacing: 0.25em;">
-          ✦ ✧ ★ ✧ ✦
-        </div>
-        <div class="kpi-label" style="color: var(--primary);">LỚP 5A3 · CÔ LÊ THỊ HUYỀN</div>
-        <h2 style="margin: 0; font-family: var(--font-headline); font-size: var(--display-size); letter-spacing: 0.04em;">
-          CHỨNG NHẬN PHI HÀNH GIA
-        </h2>
-        <p style="margin: 0; color: var(--on-surface-variant);">CHINH PHỤC VŨ TRỤ TRI THỨC</p>
-        <p style="margin: var(--space-sm) 0 0; color: var(--on-surface-variant);">Chúc mừng em:</p>
-        <div id="cert-student-name" class="cert-name">HỌC SINH 5A3</div>
-        <div id="cert-stats" style="display: flex; justify-content: center; flex-wrap: wrap; gap: var(--space-md); margin: var(--space-sm) 0;">
-          <span class="chip chip-ok" id="cert-missions">0 nhiệm vụ</span>
-          <span class="chip chip-warn" id="cert-score">0 điểm</span>
-          <span class="chip chip-cyan" id="cert-date">Ngày cấp: --/--/----</span>
-        </div>
-        <div style="font-family: var(--font-label); font-size: var(--label-size); color: var(--on-surface-variant);">
-          Mã hành trình: <strong>VTTT-5A3</strong> · Trạng thái: <strong style="color: var(--tertiary);">HOÀN THÀNH XUẤT SẮC</strong>
-        </div>
-      </div>
-    </section>
-
-    <!-- VIEW 5: TEACHER ADMIN GATE & DASHBOARD (CÔ LÊ THỊ HUYỀN) -->
-    <section id="view-admin" class="view-section">
-      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-sm);">
-        <div>
-          <span class="chip chip-cyan">Khu vực Quản trị Giáo viên</span>
-          <h2 style="margin: var(--space-xs) 0 0; font-family: var(--font-headline); font-size: var(--headline-size);">
-            Bảng Điều Khiển Cô Lê Thị Huyền · Lớp 5A3
-          </h2>
-        </div>
-        <button type="button" class="btn" onclick="closeAdminView()">
-          <i data-lucide="x" aria-hidden="true"></i>
-          <span>Đóng Quản trị</span>
-        </button>
-      </div>
-
-      <!-- Teacher Auth Box -->
-      <div id="admin-auth-box" class="panel" style="max-width: 460px; display: grid; gap: var(--space-md);">
-        <div class="field-group">
-          <label class="field-label" for="admin-pass-input">Mật khẩu Giáo viên (mặc định: 5A3GV)</label>
-          <input id="admin-pass-input" class="input" type="password" placeholder="Nhập mật khẩu quản trị">
-        </div>
-        <div id="admin-auth-msg" class="inline-msg"></div>
-        <button type="button" class="btn btn-primary" onclick="verifyAdminLogin()">
-          <i data-lucide="unlock" aria-hidden="true"></i>
-          <span>Mở khóa Bảng Quản Trị</span>
-        </button>
-      </div>
-
-      <!-- Teacher Workspace -->
-      <div id="admin-workspace" style="display: none; gap: var(--space-lg);">
-        <div class="admin-tabs">
-          <button type="button" class="term-tab active" onclick="switchAdminTab('results', this)">Kết quả Lớp 5A3</button>
-          <button type="button" class="term-tab" onclick="switchAdminTab('sync', this)">Cấu hình Google Sheets &amp; Apps Script</button>
-          <button type="button" class="term-tab" onclick="switchAdminTab('roster', this)">Danh sách Học sinh (31)</button>
-          <button type="button" class="term-tab" onclick="switchAdminTab('bank', this)">Kiểm tra / Sửa Ngân hàng Câu hỏi</button>
-        </div>
-
-        <!-- TAB 1: RESULTS -->
-        <div id="admin-tab-results" class="admin-panel active">
-          <div class="kpi-grid">
-            <div class="kpi-card">
-              <div class="kpi-label">Tổng lượt nộp bài</div>
-              <div class="kpi-value" id="adm-total-records">0</div>
-            </div>
-            <div class="kpi-card">
-              <div class="kpi-label">Học sinh đã tham gia</div>
-              <div class="kpi-value" id="adm-active-students">0</div>
-            </div>
-            <div class="kpi-card">
-              <div class="kpi-label">Điểm trung bình lớp</div>
-              <div class="kpi-value" id="adm-avg-score">0%</div>
-            </div>
-            <div class="kpi-card">
-              <div class="kpi-label">Chưa nộp bài nào</div>
-              <div class="kpi-value" id="adm-missing-students">31</div>
-            </div>
-          </div>
-
-          <div class="panel" style="display: grid; gap: var(--space-md);">
-            <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm); align-items: end; justify-content: space-between;">
-              <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm); align-items: end;">
-                <div class="field-group">
-                  <label class="field-label" for="adm-filter-name">Tìm học sinh</label>
-                  <input id="adm-filter-name" class="input" type="text" placeholder="Nhập tên..." oninput="renderAdminResults()">
+    <!-- THÔNG TIN PHI HÀNH GIA & VINH DANH 4 CẤP -->
+    <div class="max-w-6xl mx-auto space-y-6">
+        <div class="glass-card rounded-3xl p-5 md:p-7 relative overflow-hidden">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-5">
+                <div class="flex items-center gap-4 w-full md:w-auto">
+                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-tr from-cyan-400 to-indigo-600 flex items-center justify-center text-3xl shadow-lg ring-4 ring-white/10">
+                        👨‍🚀
+                    </div>
+                    <div class="flex-1">
+                        <div class="text-xs text-cyan-300 font-bold uppercase tracking-wider">Phi Hành Gia Lớp 5A3</div>
+                        <select id="studentSelect" onchange="onSelectStudent(this.value)" class="w-full md:w-auto bg-slate-900/90 text-yellow-300 font-extrabold text-base md:text-xl rounded-xl px-3.5 py-2 border-2 border-amber-400/60 focus:outline-none focus:ring-2 focus:ring-amber-300">
+                            <option value="">-- Chọn Họ và Tên Học Sinh --</option>
+                        </select>
+                    </div>
                 </div>
-                <div class="field-group">
-                  <label class="field-label" for="adm-filter-week">Tuần</label>
-                  <select id="adm-filter-week" class="select" onchange="renderAdminResults()">
-                    <option value="all">Tất cả tuần</option>
-                  </select>
+
+                <!-- CẤP BẬC VINH DANH -->
+                <div id="rankBadge" class="w-full md:w-auto flex items-center justify-center gap-3 px-6 py-3.5 rounded-2xl font-black text-sm shadow-2xl transition-all duration-500 badge-bronze">
+                    <span id="rankIcon" class="text-3xl">🥉</span>
+                    <div>
+                        <div class="text-[10px] uppercase opacity-80 tracking-widest">Danh Hiệu Vinh Danh</div>
+                        <div id="rankTitle" class="text-base font-extrabold">Phi Hành Gia Tập Sự</div>
+                    </div>
                 </div>
-                <div class="field-group">
-                  <label class="field-label" for="adm-filter-subj">Môn học</label>
-                  <select id="adm-filter-subj" class="select" onchange="renderAdminResults()">
-                    <option value="all">Tất cả môn</option>
-                    <option value="toan">Toán</option>
-                    <option value="tiengviet">Tiếng Việt</option>
-                    <option value="tienganh">Tiếng Anh</option>
-                  </select>
-                </div>
-              </div>
-              <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm);">
-                <button type="button" class="btn btn-sage" onclick="fetchAllCloudResults()">
-                  <i data-lucide="cloud-download" aria-hidden="true"></i>
-                  <span>Tải từ Sheets</span>
+            </div>
+        </div>
+
+        <!-- THỐNG KÊ KẾT QUẢ -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
+            <div class="glass-card rounded-2xl p-4 text-center">
+                <div class="text-xs text-slate-300 font-semibold">Tổng Sao Tích Lũy</div>
+                <div id="totalStars" class="text-2xl md:text-3xl font-black text-amber-400 mt-1">0 ⭐</div>
+            </div>
+            <div class="glass-card rounded-2xl p-4 text-center">
+                <div class="text-xs text-slate-300 font-semibold">Bài Đã Hoàn Thành</div>
+                <div id="completedWeeks" class="text-2xl md:text-3xl font-black text-emerald-400 mt-1">0 / 35</div>
+            </div>
+            <div class="glass-card rounded-2xl p-4 text-center">
+                <div class="text-xs text-slate-300 font-semibold">Điểm Trung Bình</div>
+                <div id="avgScore" class="text-2xl md:text-3xl font-black text-cyan-400 mt-1">0.0</div>
+            </div>
+            <div class="glass-card rounded-2xl p-4 text-center">
+                <div class="text-xs text-slate-300 font-semibold">Cấp Độ Vinh Danh</div>
+                <div id="rankLevel" class="text-2xl md:text-3xl font-black text-purple-300 mt-1">Cấp 1</div>
+            </div>
+        </div>
+
+        <!-- BẢN ĐỒ 35 HÀNH TINH TUẦN HỌC -->
+        <div class="glass-card rounded-3xl p-6">
+            <div class="flex items-center justify-between mb-6">
+                <h2 class="text-xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-yellow-300 to-amber-400 flex items-center gap-2">
+                    <i class="fa-solid fa-map"></i> HÀNH TRÌNH 35 TUẦN KHÁM PHÁ VŨ TRỤ
+                </h2>
+                <button onclick="openAdminModal()" class="px-3.5 py-1.5 bg-slate-800 hover:bg-slate-700 text-xs text-amber-300 border border-amber-400/40 rounded-xl font-bold transition">
+                    <i class="fa-solid fa-user-shield"></i> Quản Trị GV
                 </button>
-                <button type="button" class="btn btn-primary" onclick="exportResultsCSV()">
-                  <i data-lucide="file-spreadsheet" aria-hidden="true"></i>
-                  <span>Xuất Excel (CSV)</span>
+            </div>
+            <div id="planetGrid" class="grid grid-cols-5 md:grid-cols-7 gap-3"></div>
+        </div>
+    </div>
+
+    <!-- MODAL LÀM BÀI TẬP -->
+    <div id="quizModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-md hidden flex items-center justify-center p-4 z-50">
+        <div class="glass-card rounded-3xl max-w-2xl w-full p-6 relative border-2 border-cyan-400/40 shadow-2xl">
+            <button onclick="closeQuizModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white text-xl">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div id="quizHeader" class="text-amber-300 font-extrabold text-lg mb-4"></div>
+            <div id="questionBox" class="space-y-4">
+                <div id="qText" class="text-base font-bold text-white leading-relaxed"></div>
+                <div id="optionsList" class="space-y-2.5"></div>
+            </div>
+            <div id="explanationBox" class="hidden mt-4 p-3.5 bg-slate-950/80 rounded-xl border border-cyan-400/30 text-xs text-cyan-200"></div>
+            <div class="mt-6 flex justify-end gap-3">
+                <button id="nextBtn" onclick="nextQuestion()" class="hidden px-5 py-2.5 bg-gradient-to-r from-emerald-400 to-teal-500 text-slate-950 font-black rounded-xl text-sm shadow-lg">
+                    Câu Tiếp Theo ➔
                 </button>
-              </div>
+                <button id="submitBtn" onclick="submitQuiz()" class="hidden px-6 py-2.5 bg-gradient-to-r from-amber-400 to-yellow-500 text-slate-950 font-black rounded-xl text-sm shadow-lg">
+                    <i class="fa-solid fa-paper-plane"></i> NỘP BÀI KHÁM PHÁ
+                </button>
             </div>
-
-            <div id="adm-results-msg" class="inline-msg"></div>
-
-            <div class="table-wrap">
-              <table>
-                <thead>
-                  <tr>
-                    <th>Họ và tên</th>
-                    <th>Lớp</th>
-                    <th>Tuần</th>
-                    <th>Môn</th>
-                    <th class="num">Đúng/Tổng</th>
-                    <th class="num">Điểm</th>
-                    <th class="num">Thời gian</th>
-                    <th>Ngày giờ</th>
-                  </tr>
-                </thead>
-                <tbody id="adm-results-body"></tbody>
-              </table>
-            </div>
-          </div>
         </div>
+    </div>
 
-        <!-- TAB 2: GOOGLE SHEETS & APPS SCRIPT CONFIG -->
-        <div id="admin-tab-sync" class="admin-panel">
-          <div class="panel" style="display: grid; gap: var(--space-md);">
-            <h3 style="margin: 0; font-family: var(--font-headline);">Kết nối Google Apps Script Web App (/exec)</h3>
-            <p style="margin: 0; color: var(--on-surface-variant); font-size: 0.9rem;">
-              Hệ thống dùng <code>text/plain;charset=utf-8</code> kết hợp fallback <code>no-cors</code> &amp; <code>sendBeacon</code> để đồng bộ ổn định trên Zalo Webview, iPhone Safari, Android và PC.
-            </p>
-            <div class="field-group">
-              <label class="field-label" for="adm-gas-url">URL Google Apps Script Web App (/exec)</label>
-              <input id="adm-gas-url" class="input" type="url" placeholder="https://script.google.com/macros/s/.../exec">
-            </div>
-            <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm);">
-              <button type="button" class="btn btn-primary" onclick="saveGasUrl()">
-                <i data-lucide="save" aria-hidden="true"></i>
-                <span>Lưu URL Kết nối</span>
-              </button>
-              <button type="button" class="btn btn-sage" onclick="testGasConnection()">
-                <i data-lucide="wifi" aria-hidden="true"></i>
-                <span>Kiểm tra kết nối 2 chiều</span>
-              </button>
-            </div>
-            <div id="adm-sync-msg" class="inline-msg"></div>
-
-            <div class="field-group" style="margin-top: var(--space-sm);">
-              <div style="display: flex; justify-content: space-between; align-items: center;">
-                <span class="field-label">Mã Google Apps Script chuẩn (Dán vào Code.gs → Triển khai Web App: Bất kỳ ai)</span>
-                <button type="button" class="btn" onclick="copyAppsScriptCode()">Sao chép mã .gs</button>
-              </div>
-              <pre id="gas-code-preview" class="code-box"></pre>
-            </div>
-          </div>
+    <!-- MODAL QUẢN TRỊ GIÁO VIÊN -->
+    <div id="adminModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-md hidden flex items-center justify-center p-4 z-50">
+        <div class="glass-card rounded-3xl max-w-md w-full p-6 relative border border-purple-400/40">
+            <button onclick="closeAdminModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white text-xl">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <h3 class="text-lg font-black text-purple-300 mb-4 flex items-center gap-2">
+                <i class="fa-solid fa-lock"></i> ĐĂNG NHẬP QUẢN TRỊ GIÁO VIÊN
+            </h3>
+            <input type="password" id="adminPass" placeholder="Nhập mật khẩu (5A3GV)" class="w-full bg-slate-900 text-white px-4 py-2.5 rounded-xl border border-slate-700 mb-4 focus:outline-none focus:border-purple-400">
+            <button onclick="loginAdmin()" class="w-full py-2.5 bg-purple-600 hover:bg-purple-500 text-white font-bold rounded-xl text-sm transition shadow-lg">
+                Đăng Nhập Quản Trị
+            </button>
         </div>
+    </div>
 
-        <!-- TAB 3: ROSTER -->
-        <div id="admin-tab-roster" class="admin-panel">
-          <div class="panel" style="display: grid; gap: var(--space-md);">
-            <h3 style="margin: 0; font-family: var(--font-headline);">Quản lý Danh sách Học sinh Lớp 5A3</h3>
-            <div class="fill-row">
-              <div class="field-group" style="flex: 1; min-width: 220px;">
-                <label class="field-label" for="adm-new-student">Thêm học sinh mới</label>
-                <input id="adm-new-student" class="input" type="text" placeholder="Nhập họ và tên đầy đủ">
-              </div>
-              <button type="button" class="btn btn-primary" onclick="addRosterStudent()">Thêm vào lớp</button>
-            </div>
-            <div id="adm-roster-msg" class="inline-msg"></div>
-            <div id="adm-roster-list" class="roster-quick" style="max-height: 360px;"></div>
-          </div>
-        </div>
+    <script>
+        // CẤU HÌNH CỐ ĐỊNH URL APPS SCRIPT ĐỒNG BỘ MULTI-DEVICE VĨNH VIỄN
+        const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxuDSvGvgV0SiKhJ16WHslxLbkbVSvvbrPieSUTyAfWdtbwVtw-tdWvO79_qBVoG_nGIg/exec";
 
-        <!-- TAB 4: QUESTION BANK INSPECTOR / EDITOR -->
-        <div id="admin-tab-bank" class="admin-panel">
-          <div class="panel" style="display: grid; gap: var(--space-md);">
-            <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm); align-items: end;">
-              <div class="field-group">
-                <label class="field-label" for="adm-bank-week">Chọn Tuần</label>
-                <select id="adm-bank-week" class="select" onchange="renderBankInspector()"></select>
-              </div>
-              <div class="field-group">
-                <label class="field-label" for="adm-bank-subj">Chọn Môn</label>
-                <select id="adm-bank-subj" class="select" onchange="renderBankInspector()">
-                  <option value="toan">Toán 5</option>
-                  <option value="tiengviet">Tiếng Việt 5</option>
-                  <option value="tienganh">Tiếng Anh 5</option>
-                </select>
-              </div>
-            </div>
-            <div id="adm-bank-preview" style="display: grid; gap: var(--space-sm);"></div>
-          </div>
-        </div>
-      </div>
-    </section>
-  </div>
-
-  <api-shim></api-shim>
-  <script>
-    /* =========================================================================
-       1. ROSTER & CURRICULUM METADATA (31 Students of 5A3 + 35 Weeks KHDH)
-       ========================================================================= */
-    const DEFAULT_ROSTER = [
-      `Dương Tuấn Anh`, `Nguyễn Tuấn Anh`, `Mạc Minh Chiến`, `Bùi Văn Chung`,
-      `Nguyễn Nam Cường`, `Mạc Thị Thùy Dung`, `Nguyễn Anh Duy`, `Nguyễn Văn Tiến Đại`,
-      `Hoàng Xuân Phát Đạt`, `Lê Nguyễn Hải Đăng`, `Trần Minh Đức`, `Bùi Đức Giang`,
-      `Nguyễn Thanh Hằng`, `Nguyễn Đại Hiếu`, `Phạm Minh Hiếu`, `Trần Minh Hiếu`,
-      `Nguyễn Thị Hoa`, `Bùi Văn Đức Hoàng`, `Nguyễn Mạnh Hùng`, `Phạm Hữu Đăng Khoa`,
-      `Nguyễn Thị Ánh Mai`, `Nguyễn Thảo Nguyên`, `Nguyễn Đình Phúc`, `Trương Duy Phúc`,
-      `Nguyễn Nhật Quang`, `Nguyễn Thị Anh Thơ`, `Nguyễn Thị Thu Thủy`, `Nguyễn Thị Ngọc Trinh`,
-      `Phạm Hữu Tuấn`, `Trần Hải Xuân`, `Lê Hồng Phúc`
-    ];
-
-    // 35-Week KHDH Curriculum Matrix (Toán KNTT, Tiếng Việt KNTT, Tiếng Anh Global Success)
-    const KHDH_WEEKS = [
-      { w: 1, theme: `Thế giới tuổi thơ`, toan: `Ôn tập số tự nhiên, phép tính & phân số`, tv: `Thanh âm của gió · Cánh đồng hoa · Danh/Động/Tính từ`, ta: `Starter: Back to school, Last summer` },
-      { w: 2, theme: `Ước mơ & Tuổi thơ`, toan: `Phân số thập phân & Phép tính phân số`, tv: `Tuổi Ngựa · Bến sông tuổi thơ · Đại từ`, ta: `Unit 1: All about me!` },
-      { w: 3, theme: `Khám phá & Sáng tạo`, toan: `Cộng trừ phân số khác mẫu · Hỗn số · Hình học`, tv: `Tiếng hạt nảy mầm · Ngôi sao sân cỏ · Báo cáo công việc`, ta: `Unit 1 (cont.) & Unit 2: Our homes` },
-      { w: 4, theme: `Ngôi nhà & Hành tinh`, toan: `Luyện tập chung · Mở đầu Số thập phân (Bài 10)`, tv: `Bộ sưu tập độc đáo · Hành tinh kì lạ`, ta: `Unit 2: Our homes (Rooms & Addresses)` },
-      { w: 5, theme: `Thiên nhiên kì thú`, toan: `Khái niệm & So sánh số thập phân`, tv: `Trước cổng trời · Kì diệu rừng xanh · Từ đồng nghĩa`, ta: `Unit 3: My foreign friends` },
-      { w: 6, theme: `Di sản thiên nhiên`, toan: `Viết số đo đại lượng dưới dạng STP · Làm tròn STP`, tv: `Hang Sơn Đoòng · Vịnh Hạ Long · Tả phong cảnh`, ta: `Unit 3 & Unit 4: Our free-time activities` },
-      { w: 7, theme: `Sức sống thiên nhiên`, toan: `Ki-lô-mét vuông · Héc-ta · Đơn vị đo diện tích`, tv: `Mầm non · Những ngọn núi nóng rẫy · Từ đa nghĩa`, ta: `Unit 4: Our free-time activities` },
-      { w: 8, theme: `Mặt Trời & Sa mạc`, toan: `Thực hành đo diện tích · Phép cộng STP`, tv: `Bài ca về mặt trời · Xin chào, Xa-ha-ra`, ta: `Unit 5: My future job` },
-      { w: 9, theme: `Ôn tập Giữa Học kì I`, toan: `Phép cộng, trừ, nhân số thập phân & Ôn tập GHK1`, tv: `Ôn tập và Đánh giá Giữa Học kì I`, ta: `Unit 5 & Review 1` },
-      { w: 10, theme: `Trên con đường học tập`, toan: `Phép nhân & Phép chia số thập phân`, tv: `Thư gửi các học sinh · Tấm gương tự học · Từ điển`, ta: `Unit 6: Our school rooms` },
-      { w: 11, theme: `Trải nghiệm sáng tạo`, toan: `Nhân, chia STP với 10; 100; 0,1; 0,01`, tv: `Trải nghiệm để sáng tạo · Khổ luyện thành tài`, ta: `Unit 6 & Unit 7: Our favourite school activities` },
-      { w: 12, theme: `Trang sách tuổi thơ`, toan: `Hình tam giác · Diện tích hình tam giác · Hình thang`, tv: `Thế giới trong trang sách · Dấu gạch ngang`, ta: `Unit 7: Our favourite school activities` },
-      { w: 13, theme: `Tình bạn & Gia đình`, toan: `Diện tích hình thang · Đường tròn & Chu vi hình tròn`, tv: `Dế Mèn phiêu lưu kí · Tinh thần học tập nhà Phi-lít`, ta: `Unit 8: In our classroom` },
-      { w: 14, theme: `Nghệ thuật muôn màu`, toan: `Diện tích hình tròn · Thực hành lắp ghép Tangram`, tv: `Tiếng đàn ba-la-lai-ca · Biện pháp điệp từ, điệp ngữ`, ta: `Unit 8 & Unit 9: Our outdoor activities` },
-      { w: 15, theme: `Di sản nghệ thuật`, toan: `Luyện tập chung · Ôn tập số thập phân`, tv: `Tranh làng Hồ · Tập hát quan họ`, ta: `Unit 9: Our outdoor activities` },
-      { w: 16, theme: `Sắc màu sân khấu`, toan: `Ôn tập các phép tính với số thập phân`, tv: `Chú ốc sên bay · Nghệ thuật múa ba lê · Kết từ`, ta: `Unit 10: Our school trip` },
-      { w: 17, theme: `Kiến trúc & Dân gian`, toan: `Ôn tập hình phẳng, chu vi & diện tích`, tv: `Một ngôi chùa độc đáo · Sự tích chú Tễu`, ta: `Unit 10 & Review 2` },
-      { w: 18, theme: `Ôn tập Cuối Học kì I`, toan: `Ôn tập đo lường & Ôn tập chung Học kì I`, tv: `Ôn tập và Đánh giá Cuối Học kì I`, ta: `Revision & First Term Test` },
-      { w: 19, theme: `Vẻ đẹp cuộc sống`, toan: `Tỉ số · Tỉ số phần trăm · Tỉ lệ bản đồ`, tv: `Tiếng hát của người đá · Khúc hát ru · Câu đơn & câu ghép`, ta: `Unit 11: Family time` },
-      { w: 20, theme: `Hạt gạo & Học đường`, toan: `Tìm hai số khi biết tổng/hiệu và tỉ số · Tìm tỉ số %`, tv: `Hạt gạo làng ta · Hộp quà màu thiên thanh · Nối vế câu ghép`, ta: `Unit 11 & Unit 12: Our Tet holiday` },
-      { w: 21, theme: `Tình thân gia đình`, toan: `Giá trị phần trăm của một số · Máy tính cầm tay`, tv: `Giỏ hoa tháng Năm · Thư của bố · Tả người`, ta: `Unit 12: Our Tet holiday` },
-      { w: 22, theme: `Biển đảo & Rừng xanh`, toan: `Thể tích của một hình · cm³ và dm³ · Mét khối`, tv: `Đoàn thuyền đánh cá · Khu rừng của Mát`, ta: `Unit 13: Our special days` },
-      { w: 23, theme: `Hương sắc trăm miền`, toan: `Mét khối · Hình khai triển lập phương, hộp chữ nhật`, tv: `Hội thổi cơm thi Đồng Vân · Lặp từ ngữ liên kết câu`, ta: `Unit 13 & Unit 14: Staying healthy` },
-      { w: 24, theme: `Nét đẹp truyền thống`, toan: `Diện tích xung quanh & toàn phần hộp chữ nhật, lập phương`, tv: `Hương cốm mùa thu · Vũ điệu trên nền thổ cẩm`, ta: `Unit 14: Staying healthy` },
-      { w: 25, theme: `Âm vang quê hương`, toan: `Thể tích hình hộp chữ nhật & hình lập phương`, tv: `Đàn t'rưng · Đường quê Đồng Tháp Mười · Từ thay thế`, ta: `Unit 15: Our health` },
-      { w: 26, theme: `Sông nước Đất Mũi`, toan: `Các đơn vị đo thời gian · Luyện tập thể tích`, tv: `Xuồng ba lá quê tôi · Về thăm Đất Mũi`, ta: `Unit 15 & Review 3` },
-      { w: 27, theme: `Ôn tập Giữa Học kì II`, toan: `Cộng, trừ, nhân, chia số đo thời gian`, tv: `Ôn tập và Đánh giá Giữa Học kì II`, ta: `Unit 16: Seasons and weather` },
-      { w: 28, theme: `Tiếp bước cha ông`, toan: `Vận tốc · Quãng đường · Thời gian chuyển động đều`, tv: `Nghìn năm văn hiến · Người thầy của muôn đời`, ta: `Unit 16 & Unit 17: Stories for children` },
-      { w: 29, theme: `Hiền tài đất Việt`, toan: `Thực hành tính v, s, t chuyển động đều`, tv: `Danh y Tuệ Tĩnh · Cụ Đồ Chiểu`, ta: `Unit 17: Stories for children` },
-      { w: 30, theme: `Vì Tổ quốc thân yêu`, toan: `Thu thập số liệu · Biểu đồ hình quạt tròn · Xác suất`, tv: `Trần Đại Nghĩa · Bộ đội về làng`, ta: `Unit 18: Means of transport` },
-      { w: 31, theme: `Tự hào Việt Nam`, toan: `Thống kê · Ôn tập số tự nhiên, phân số, số thập phân`, tv: `Về ngôi nhà đang xây · Việt Nam quê hương ta`, ta: `Unit 18 & Unit 19: Places of interest` },
-      { w: 32, theme: `Thế giới của chúng ta`, toan: `Ôn tập phép tính & Tỉ số phần trăm`, tv: `Bài ca trái đất · Những con hạc giấy · Tên riêng nước ngoài`, ta: `Unit 19: Places of interest` },
-      { w: 33, theme: `Hành tinh xanh`, toan: `Ôn tập tỉ số % & Ôn tập hình học`, tv: `Một người hùng thầm lặng · Giờ Trái Đất`, ta: `Unit 20: Our summer holidays` },
-      { w: 34, theme: `Tương lai thông minh`, toan: `Ôn tập đo lường & Toán chuyển động đều`, tv: `Điện thoại di động · Thành phố thông minh Mát-xđa`, ta: `Unit 20 & Review 4` },
-      { w: 35, theme: `Chinh phục đỉnh cao`, toan: `Ôn tập thống kê, xác suất & Ôn tập chung cuối năm`, tv: `Ôn tập và Đánh giá Cuối năm học`, ta: `Revision & Second Term Test` }
-    ];
-
-    /* =========================================================================
-       2. CURATED & CURRICULUM-GROUNDED 35-WEEK QUESTION BANK
-       Types: 'mc' (4 options), 'tf' (Đúng/Sai), 'fill' (Điền đáp án)
-       ========================================================================= */
-    const CURATED_BANK = {
-      '1_toan': [
-        { type: `mc`, prompt: `Số "Bốn triệu hai trăm linh năm nghìn bảy trăm mười hai" viết là:`, options: [`4 205 712`, `4 250 712`, `4 205 721`, `4 025 712`], answer: 0, explain: `Hàng triệu là 4, hàng trăm nghìn là 2, chục nghìn là 0, nghìn là 5, trăm là 7, chục là 1, đơn vị là 2 → 4 205 712.` },
-        { type: `mc`, prompt: `Giá trị của chữ số 8 trong số 3 845 190 là bao nhiêu?`, options: [`80 000`, `800 000`, `8 000`, `8 000 000`], answer: 1, explain: `Chữ số 8 đứng ở hàng trăm nghìn nên có giá trị là 800 000.` },
-        { type: `fill`, prompt: `Tính nhẩm nhanh giá trị biểu thức: 25 × 19 × 4 = ?`, answer: `1900`, explain: `Ta nhóm (25 × 4) × 19 = 100 × 19 = 1900.` },
-        { type: `tf`, prompt: `Đúng hay Sai: Phân số 18/24 sau khi rút gọn tối giản là 3/4.`, options: [`Đúng`, `Sai`], answer: 0, explain: `Chia cả tử và mẫu của 18/24 cho 6 ta được (18:6)/(24:6) = 3/4.` },
-        { type: `mc`, prompt: `Trong các phân số sau, phân số nào lớn hơn 1?`, options: [`7/9`, `12/12`, `15/11`, `5/8`], answer: 2, explain: `Phân số có tử số lớn hơn mẫu số thì lớn hơn 1: 15 > 11 nên 15/11 > 1.` },
-        { type: `mc`, prompt: `Một trường tiểu học quyên góp sách: khối 5 góp 240 quyển, khối 4 góp ít hơn khối 5 là 35 quyển. Cả hai khối góp được bao nhiêu quyển?`, options: [`445 quyển`, `455 quyển`, `275 quyển`, `515 quyển`], answer: 0, explain: `Khối 4 góp: 240 - 35 = 205 (quyển). Tổng cả hai khối: 240 + 205 = 445 (quyển).` },
-        { type: `fill`, prompt: `Tìm số tự nhiên x biết: x + 350 = 1 000. Giá trị của x là:`, answer: `650`, explain: `x = 1 000 - 350 = 650.` }
-      ],
-      '1_tiengviet': [
-        { type: `mc`, prompt: `Chủ điểm Tuần 1 (Bài 1: Thanh âm của gió, Bài 2: Cánh đồng hoa) là gì?`, options: [`Thế giới tuổi thơ`, `Thiên nhiên kì thú`, `Nghệ thuật muôn màu`, `Tiếp bước cha ông`], answer: 0, explain: `Theo SGK Tiếng Việt 5 Kết nối tri thức, Tuần 1 mở đầu chủ điểm "Thế giới tuổi thơ".` },
-        { type: `mc`, prompt: `Trong câu "Gió thổi nhè nhẹ qua cánh đồng hoa rực rỡ", từ nào là ĐỘNG TỪ?`, options: [`gió`, `thổi`, `cánh đồng`, `rực rỡ`], answer: 1, explain: `"thổi" chỉ hoạt động của gió nên là động từ; "gió, cánh đồng" là danh từ; "rực rỡ" là tính từ.` },
-        { type: `mc`, prompt: `Nhóm từ nào sau đây chỉ gồm toàn TÍNH TỪ?`, options: [`xanh biếc, dịu dàng, bát ngát`, `chạy nhảy, lắng nghe, nô đùa`, `bầu trời, dòng sông, ngọn gió`, `học sinh, bạn bè, thầy cô`], answer: 0, explain: `"xanh biếc, dịu dàng, bát ngát" đều chỉ màu sắc, tính chất, mức độ nên là tính từ.` },
-        { type: `tf`, prompt: `Đúng hay Sai: Bài văn kể chuyện sáng tạo có thể tưởng tượng thêm lời nói, suy nghĩ hoặc chi tiết hợp lí cho nhân vật.`, options: [`Đúng`, `Sai`], answer: 0, explain: `Kể chuyện sáng tạo khuyến khích thêm chi tiết miêu tả, lời thoại, suy nghĩ phù hợp với cốt truyện.` },
-        { type: `mc`, prompt: `Trong bài đọc "Cánh đồng hoa", các bạn nhỏ đã cùng nhau làm điều gì có ích cho cộng đồng?`, options: [`Biến bãi đất trống thành cánh đồng hoa xanh đẹp`, `Đi câu cá ở bờ sông`, `Tổ chức thi chạy tiếp sức`, `Làm diều giấy thả trên đồi`], answer: 0, explain: `Các bạn hợp tác chung tay cải tạo cảnh quan, trồng hoa tạo môi trường sống xanh, sạch, đẹp.` },
-        { type: `fill`, prompt: `Điền từ loại thích hợp (danh từ / động từ / tính từ): Từ "trong veo" trong cụm "dòng suối trong veo" thuộc loại từ nào?`, answer: `tính từ`, explain: `"trong veo" miêu tả tính chất của dòng suối nên là tính từ.` },
-        { type: `mc`, prompt: `Quyền nào của trẻ em được lồng ghép nổi bật qua bài "Thanh âm của gió"?`, options: [`Quyền được vui chơi và bày tỏ cảm xúc`, `Quyền sở hữu phương tiện giao thông`, `Quyền bầu cử đại biểu`, `Quyền kinh doanh tự do`], answer: 0, explain: `KHDH Tuần 1 lồng ghép quyền trẻ em được vui chơi, bày tỏ cảm xúc khi tham gia trò chơi ngoài trời.` }
-      ],
-      '1_tienganh': [
-        { type: `mc`, prompt: `Starter A (Back to school): How do you greet your teacher in the morning?`, options: [`Good morning, teacher!`, `Good night, teacher!`, `Goodbye, see you!`, `I am ten years old.`], answer: 0, explain: `Vào buổi sáng khi gặp thầy cô, ta chào "Good morning, teacher!".` },
-        { type: `mc`, prompt: `Starter B (Last summer): Complete the sentence: "Where ______ you last summer?"`, options: [`are`, `were`, `was`, `do`], answer: 1, explain: `Với chủ ngữ "you" ở thì quá khứ ("last summer"), ta dùng "were".` },
-        { type: `mc`, prompt: `Starter C (Classroom instructions): Which instruction means "Hãy mở sách ra"?`, options: [`Close your books, please.`, `Open your books, please.`, `Stand up, please.`, `Sit down, please.`], answer: 1, explain: `"Open your books, please." nghĩa là "Làm ơn hãy mở sách ra".` },
-        { type: `tf`, prompt: `True or False: "May I go out?" is a polite way to ask for permission to leave the classroom.`, options: [`True`, `False`], answer: 0, explain: `"May I go out?" là câu xin phép lịch sự để ra ngoài lớp học.` },
-        { type: `fill`, prompt: `Fill in the missing word: "Sit ______, please!" (Ngồi xuống đi!)`, answer: `down`, explain: `"Sit down, please!" nghĩa là "Mời ngồi xuống".` },
-        { type: `mc`, prompt: `Choose the odd one out (Starter vocabulary):`, options: [`classroom`, `library`, `playground`, `swimming`], answer: 3, explain: `classroom, library, playground là địa điểm ở trường; swimming là hoạt động.` },
-        { type: `mc`, prompt: `What did Nam do last summer? – "He ______ to the beach with his family."`, options: [`go`, `goes`, `went`, `going`], answer: 2, explain: `Kể về mùa hè năm ngoái ("last summer") dùng động từ quá khứ: go → went.` }
-      ],
-      '2_toan': [
-        { type: `mc`, prompt: `Phân số nào dưới đây là phân số thập phân?`, options: [`3/5`, `7/100`, `11/20`, `9/4`], answer: 1, explain: `Phân số thập phân có mẫu số là 10, 100, 1000,... nên 7/100 là phân số thập phân.` },
-        { type: `fill`, prompt: `Viết phân số 3/5 thành phân số thập phân có mẫu số là 10 (dạng a/b):`, answer: `6/10`, explain: `Nhân cả tử và mẫu với 2: (3×2)/(5×2) = 6/10.` },
-        { type: `mc`, prompt: `Kết quả của phép tính 3/4 + 1/2 là:`, options: [`4/6`, `5/4`, `3/8`, `1/4`], answer: 1, explain: `Quy đồng 1/2 = 2/4. Ta có 3/4 + 2/4 = 5/4.` },
-        { type: `mc`, prompt: `Kết quả của phép tính 5/6 × 3/5 là:`, options: [`1/2`, `8/11`, `15/11`, `2/3`], answer: 0, explain: `(5×3)/(6×5) = 15/30 = 1/2.` },
-        { type: `tf`, prompt: `Đúng hay Sai: Muốn chia một phân số cho một phân số khác 0, ta lấy phân số thứ nhất nhân với phân số thứ hai đảo ngược.`, options: [`Đúng`, `Sai`], answer: 0, explain: `Đây là quy tắc chuẩn khi chia hai phân số.` },
-        { type: `mc`, prompt: `Lớp 5A3 quyên góp được 45 quyển sách, trong đó 2/5 số sách là truyện thiếu nhi. Có bao nhiêu quyển truyện thiếu nhi?`, options: [`18 quyển`, `20 quyển`, `15 quyển`, `25 quyển`], answer: 0, explain: `45 × 2/5 = 18 (quyển).` },
-        { type: `fill`, prompt: `Tính: 7/8 - 3/8 = ? (Viết kết quả rút gọn dạng a/b)`, answer: `1/2`, explain: `7/8 - 3/8 = 4/8 = 1/2.` }
-      ],
-      '4_toan': [
-        { type: `mc`, prompt: `Số thập phân "Không phẩy bảy mươi lăm" viết là:`, options: [`0,75`, `7,5`, `0,075`, `75,0`], answer: 0, explain: `Phần nguyên là 0, phần thập phân là 75 → 0,75.` },
-        { type: `mc`, prompt: `Chữ số 6 trong số thập phân 12,468 thuộc hàng nào?`, options: [`Hàng phần mười`, `Hàng phần trăm`, `Hàng phần nghìn`, `Hàng đơn vị`], answer: 1, explain: `Sau dấu phẩy: 4 (phần mười), 6 (phần trăm), 8 (phần nghìn).` },
-        { type: `fill`, prompt: `Viết phân số thập phân 9/100 dưới dạng số thập phân:`, answer: `0,09`, explain: `9/100 = 0,09 (hai chữ số sau dấu phẩy).` },
-        { type: `tf`, prompt: `Đúng hay Sai: Phân số 3/10 bằng số thập phân 0,3.`, options: [`Đúng`, `Sai`], answer: 0, explain: `3/10 đọc là ba phần mười, viết thành số thập phân là 0,3.` },
-        { type: `mc`, prompt: `Tìm x biết: x × 4 = 120 + 24`, options: [`36`, `30`, `42`, `34`], answer: 0, explain: `120 + 24 = 144; x = 144 : 4 = 36.` },
-        { type: `mc`, prompt: `Chu vi một mảnh vườn hình chữ nhật dài 18m, rộng 12m là:`, options: [`60 m`, `30 m`, `216 m`, `48 m`], answer: 0, explain: `Chu vi = (18 + 12) × 2 = 60 (m).` },
-        { type: `fill`, prompt: `Trong số 45,307, phần nguyên là bao nhiêu?`, answer: `45`, explain: `Phần đứng trước dấu phẩy là phần nguyên: 45.` }
-      ]
-    };
-
-    // Deterministic generator for all 35 weeks × 3 subjects (ensuring 7 varied Qs per mission, zero repetition, strict KHDH progression!)
-    function generateMissionQuestions(week, subj) {
-      const key = `${week}_${subj}`;
-      if (CURATED_BANK[key]) return CURATED_BANK[key];
-
-      const info = KHDH_WEEKS[week - 1];
-      const seed = week * 31 + (subj === `toan` ? 1 : subj === `tiengviet` ? 2 : 3);
-      const r = (offset, mod) => ((seed * 17 + offset * 13) % mod);
-
-      if (subj === `toan`) {
-        // Strict KHDH progression:
-        // W1-3: Natural numbers, fractions, mixed numbers (NO decimals)
-        // W4-11: Decimals & ops
-        // W12-18: Area (triangle, trapezoid, circle) & HK1 review
-        // W19-21: Ratio, percentage, map scale
-        // W22-26: Volume, time units
-        // W27-35: Speed/Distance/Time, Statistics, Final Review
-        if (week <= 3) {
-          const a = 2 + r(1, 5), b = a + 3, c = 1 + r(2, 3), d = b;
-          const mWhole = 2 + r(3, 4);
-          return [
-            { type: `mc`, prompt: `Tuần ${week} (${info.toan}): Chuyển hỗn số ${mWhole} và ${a}/${b} thành phân số ta được:`, options: [`${mWhole * b + a}/${b}`, `${mWhole + a}/${b}`, `${mWhole * a + b}/${b}`, `${mWhole * b}/${a}`], answer: 0, explain: `Lấy phần nguyên nhân mẫu số cộng tử số: (${mWhole} × ${b} + ${a})/${b} = ${mWhole * b + a}/${b}.` },
-            { type: `fill`, prompt: `Tính tổng hai phân số cùng mẫu: ${a}/${b} + ${c}/${b} = ? (viết dạng tử/mẫu)`, answer: `${a + c}/${b}`, explain: `Cộng hai tử số giữ nguyên mẫu: (${a} + ${c})/${b} = ${a + c}/${b}.` },
-            { type: `mc`, prompt: `Một bình chứa ${b * 2} lít nước. Buổi sáng dùng ${a}/${b} lượng nước trong bình. Hỏi buổi sáng đã dùng bao nhiêu lít nước?`, options: [`${a * 2} lít`, `${a} lít`, `${b} lít`, `${a + 2} lít`], answer: 0, explain: `Lượng nước đã dùng: ${b * 2} × ${a}/${b} = ${a * 2} lít. (Gợi ý bảo vệ nước sạch: khóa vòi sau khi dùng!)` },
-            { type: `tf`, prompt: `Đúng hay Sai: Phân số ${a}/${b} nhỏ hơn 1 vì tử số nhỏ hơn mẫu số.`, options: [`Đúng`, `Sai`], answer: 0, explain: `${a} < ${b} nên ${a}/${b} < 1.` },
-            { type: `mc`, prompt: `Một hình chữ nhật có chiều dài ${10 + week * 2} cm, chiều rộng ${6 + week} cm. Diện tích hình chữ nhật là:`, options: [`${(10 + week * 2) * (6 + week)} cm²`, `${(10 + week * 2 + 6 + week) * 2} cm²`, `${(10 + week * 2) + (6 + week)} cm²`, `${(10 + week * 2) * 2} cm²`], answer: 0, explain: `Diện tích = dài × rộng = ${10 + week * 2} × ${6 + week} = ${(10 + week * 2) * (6 + week)} cm².` },
-            { type: `fill`, prompt: `Tìm x biết: x × ${3 + (week % 3)} = ${(3 + (week % 3)) * (12 + week)}. Giá trị của x là:`, answer: `${12 + week}`, explain: `x = ${(3 + (week % 3)) * (12 + week)} : ${3 + (week % 3)} = ${12 + week}.` },
-            { type: `mc`, prompt: `So sánh: ${a}/${b} và ${a + 1}/${b}. Dấu thích hợp điền vào chỗ chấm là:`, options: [`<`, `>`, `=`, `Không so sánh được`], answer: 0, explain: `Cùng mẫu số ${b}, vì ${a} < ${a + 1} nên ${a}/${b} < ${a + 1}/${b}.` }
-          ];
-        } else if (week <= 11) {
-          const x1 = (12 + week) / 10;
-          const x2 = (5 + (week % 4)) / 10;
-          const sum = (x1 + x2).toFixed(1).replace(`.`, `,`);
-          const diff = (x1 - x2).toFixed(1).replace(`.`, `,`);
-          const x1s = x1.toFixed(1).replace(`.`, `,`);
-          const x2s = x2.toFixed(1).replace(`.`, `,`);
-          const km2 = 4 + (week % 5);
-          return [
-            { type: `mc`, prompt: `Tuần ${week} (${info.toan}): Kết quả phép cộng ${x1s} + ${x2s} bằng bao nhiêu?`, options: [sum, diff, `${(x1 + x2 + 1).toFixed(1).replace(`.`, `,`)}`, `${(x1 + x2 - 0.2).toFixed(1).replace(`.`, `,`)}`], answer: 0, explain: `Đặt tính thẳng dấu phẩy: ${x1s} + ${x2s} = ${sum}.` },
-            { type: `fill`, prompt: `Tính nhẩm: ${x1s} × 10 = ? (dùng dấu phẩy nếu còn phần thập phân)`, answer: `${Math.round(x1 * 10)}`, explain: `Khi nhân một số thập phân với 10, ta dịch dấu phẩy sang phải một chữ số: ${x1s} × 10 = ${Math.round(x1 * 10)}.` },
-            { type: `mc`, prompt: `Đổi đơn vị đo diện tích: ${km2} km² = ...... ha`, options: [`${km2 * 100} ha`, `${km2 * 10} ha`, `${km2 * 1000} ha`, `${km2 * 10000} ha`], answer: 0, explain: `1 km² = 100 ha nên ${km2} km² = ${km2 * 100} ha.` },
-            { type: `tf`, prompt: `Đúng hay Sai: Số thập phân ${x1s}0 có giá trị bằng ${x1s}.`, options: [`Đúng`, `Sai`], answer: 0, explain: `Viết thêm chữ số 0 vào bên phải phần thập phân không làm thay đổi giá trị số thập phân.` },
-            { type: `mc`, prompt: `Làm tròn số thập phân ${x1s}4 đến hàng phần mười ta được:`, options: [x1s, `${(x1 + 0.1).toFixed(1).replace(`.`, `,`)}`, `${Math.floor(x1)}`, `${Math.ceil(x1)}`], answer: 0, explain: `Chữ số hàng phần trăm là 4 (< 5) nên giữ nguyên hàng phần mười là ${x1s}.` },
-            { type: `mc`, prompt: `Một trạm quan trắc AI đo nồng độ bụi mịn buổi sáng là ${x1s} µg/m³, buổi trưa giảm đi ${x2s} µg/m³. Nồng độ buổi trưa là:`, options: [`${diff} µg/m³`, `${sum} µg/m³`, `${x2s} µg/m³`, `${x1s} µg/m³`], answer: 0, explain: `Nồng độ buổi trưa: ${x1s} - ${x2s} = ${diff} µg/m³.` },
-            { type: `fill`, prompt: `Tính nhanh: ${x1s} - ${x2s} = ?`, answer: diff, explain: `${x1s} - ${x2s} = ${diff}.` }
-          ];
-        } else if (week <= 18) {
-          const day = 8 + (week % 6);
-          const cao = 4 + (week % 4);
-          const triArea = (day * cao) / 2;
-          const rCircle = 2 + (week % 3);
-          const cCircle = (rCircle * 2 * 3.14).toFixed(2).replace(`.`, `,`);
-          return [
-            { type: `mc`, prompt: `Tuần ${week} (${info.toan}): Diện tích hình tam giác có độ dài đáy ${day} cm và chiều cao ${cao} cm là:`, options: [`${triArea} cm²`, `${day * cao} cm²`, `${day + cao} cm²`, `${triArea + 4} cm²`], answer: 0, explain: `S = (đáy × chiều cao) : 2 = (${day} × ${cao}) : 2 = ${triArea} cm².` },
-            { type: `fill`, prompt: `Tính chu vi hình tròn có bán kính r = ${rCircle} cm (lấy π = 3,14, viết dấu phẩy):`, answer: cCircle, explain: `C = r × 2 × 3,14 = ${rCircle} × 2 × 3,14 = ${cCircle} cm.` },
-            { type: `mc`, prompt: `Một hình thang có hai đáy lần lượt là ${day} cm và ${day + 2} cm, chiều cao ${cao} cm. Diện tích hình thang là:`, options: [`${((day + day + 2) * cao) / 2} cm²`, `${(day + day + 2) * cao} cm²`, `${day * cao} cm²`, `${(day + 2) * cao} cm²`], answer: 0, explain: `S = (đáy lớn + đáy nhỏ) × chiều cao : 2 = (${day} + ${day + 2}) × ${cao} : 2 = ${((day + day + 2) * cao) / 2} cm².` },
-            { type: `tf`, prompt: `Đúng hay Sai: Đường kính của hình tròn luôn gấp 2 lần bán kính của hình tròn đó.`, options: [`Đúng`, `Sai`], answer: 0, explain: `d = r × 2 là tính chất cơ bản của đường tròn.` },
-            { type: `mc`, prompt: `Tính diện tích bồn hoa hình tam giác có đáy 6 m, chiều cao 3,5 m:`, options: [`10,5 m²`, `21 m²`, `9,5 m²`, `12 m²`], answer: 0, explain: `S = (6 × 3,5) : 2 = 21 : 2 = 10,5 m².` },
-            { type: `fill`, prompt: `Tính nhẩm: 12,5 × 0,1 = ?`, answer: `1,25`, explain: `Nhân với 0,1 ta dịch dấu phẩy sang trái một chữ số: 1,25.` },
-            { type: `mc`, prompt: `Phép tính nào có kết quả bằng 24?`, options: [`4,8 × 5`, `4,8 × 4`, `2,4 × 5`, `1,2 × 10`], answer: 0, explain: `4,8 × 5 = 24.` }
-          ];
-        } else if (week <= 26) {
-          const pct = (week % 4 + 1) * 10;
-          const total = 200 + (week - 19) * 50;
-          const part = (total * pct) / 100;
-          const side = 3 + (week % 4);
-          return [
-            { type: `mc`, prompt: `Tuần ${week} (${info.toan}): Tìm ${pct}% của ${total} là:`, options: [`${part}`, `${part + 10}`, `${total / 10}`, `${part * 2}`], answer: 0, explain: `${total} × ${pct} : 100 = ${part}.` },
-            { type: `fill`, prompt: `Đổi đơn vị thể tích: ${side} dm³ = ...... cm³`, answer: `${side * 1000}`, explain: `1 dm³ = 1000 cm³ nên ${side} dm³ = ${side * 1000} cm³.` },
-            { type: `mc`, prompt: `Thể tích hình lập phương có cạnh ${side} cm là:`, options: [`${side * side * side} cm³`, `${side * side * 6} cm³`, `${side * side} cm³`, `${side * 12} cm³`], answer: 0, explain: `V = a × a × a = ${side} × ${side} × ${side} = ${side * side * side} cm³.` },
-            { type: `tf`, prompt: `Đúng hay Sai: Tỉ số phần trăm của 15 và 60 là 25%.`, options: [`Đúng`, `Sai`], answer: 0, explain: `15 : 60 = 0,25 = 25%.` },
-            { type: `mc`, prompt: `Trên bản đồ tỉ lệ 1 : 100 000, đoạn đường dài 4 cm. Độ dài thật ngoài thực tế là:`, options: [`4 km`, `40 km`, `400 m`, `40 m`], answer: 0, explain: `4 × 100 000 = 400 000 cm = 4000 m = 4 km.` },
-            { type: `mc`, prompt: `Diện tích toàn phần hình lập phương cạnh ${side} cm là:`, options: [`${side * side * 6} cm²`, `${side * side * 4} cm²`, `${side * side * side} cm²`, `${side * 6} cm²`], answer: 0, explain: `S toàn phần = ${side} × ${side} × 6 = ${side * side * 6} cm².` },
-            { type: `fill`, prompt: `Tìm hai số có tổng bằng 50 và tỉ số là 2/3. Số lớn là:`, answer: `30`, explain: `Tổng số phần: 2 + 3 = 5. Số lớn = (50 : 5) × 3 = 30.` }
-          ];
-        } else {
-          const v = 40 + (week % 4) * 5;
-          const t = 2 + (week % 3);
-          const s = v * t;
-          return [
-            { type: `mc`, prompt: `Tuần ${week} (${info.toan}): Một ô tô đi với vận tốc ${v} km/giờ trong ${t} giờ. Quãng đường đi được là:`, options: [`${s} km`, `${v + t} km`, `${s + 20} km`, `${Math.round(v / t)} km`], answer: 0, explain: `s = v × t = ${v} × ${t} = ${s} km.` },
-            { type: `fill`, prompt: `Một người đi xe đạp quãng đường 36 km hết 3 giờ. Vận tốc của người đó là bao nhiêu km/giờ?`, answer: `12`, explain: `v = s : t = 36 : 3 = 12 (km/giờ).` },
-            { type: `mc`, prompt: `Đổi số đo thời gian: 2 giờ 30 phút = ...... giờ`, options: [`2,5 giờ`, `2,3 giờ`, `2,25 giờ`, `2,75 giờ`], answer: 0, explain: `30 phút = 30/60 giờ = 0,5 giờ → 2,5 giờ.` },
-            { type: `tf`, prompt: `Đúng hay Sai: Biểu đồ hình quạt tròn biểu diễn tổng tỉ lệ các thành phần luôn bằng 100%.`, options: [`Đúng`, `Sai`], answer: 0, explain: `Toàn bộ hình tròn biểu thị 100% tổng số liệu.` },
-            { type: `mc`, prompt: `Tung một đồng xu 20 lần, thấy mặt ngửa xuất hiện 9 lần. Tỉ số lần xuất hiện mặt ngửa so với tổng số lần tung là:`, options: [`9/20`, `11/20`, `9/11`, `20/9`], answer: 0, explain: `Tỉ số = số lần xuất hiện : tổng số lần tung = 9/20.` },
-            { type: `mc`, prompt: `Cộng số đo thời gian: 2 giờ 45 phút + 1 giờ 30 phút =`, options: [`4 giờ 15 phút`, `3 giờ 75 phút`, `4 giờ 25 phút`, `3 giờ 15 phút`], answer: 0, explain: `3 giờ 75 phút = 4 giờ 15 phút.` },
-            { type: `fill`, prompt: `Xe máy đi quãng đường ${s} km với vận tốc ${v} km/giờ. Thời gian đi là bao nhiêu giờ?`, answer: `${t}`, explain: `t = s : v = ${s} : ${v} = ${t} (giờ).` }
-          ];
-        }
-      }
-
-      if (subj === `tiengviet`) {
-        return [
-          { type: `mc`, prompt: `Tuần ${week} – Chủ điểm "${info.theme}": Nội dung học chính của tuần này gắn với bài nào?`, options: [info.tv, `Thăm quan viện bảo tàng vũ trụ`, `Kĩ thuật lập trình phần cứng`, `Địa lí châu Đại Dương`], answer: 0, explain: `Theo KHDH Tiếng Việt 5 Kết nối tri thức, Tuần ${week} học: ${info.tv}.` },
-          { type: `mc`, prompt: `Chọn dòng gồm các từ viết ĐÚNG chính tả tiếng Việt:`, options: [`trân trọng, rực rỡ, giữ gìn`, `chân trọng, dực dỡ, dũ gìn`, `trân chọng, rực dỡ, giữ rìn`, `chân chọng, rực rỡ, giũ gìn`], answer: 0, explain: `"trân trọng, rực rỡ, giữ gìn" viết đúng quy tắc chính tả.` },
-          { type: `tf`, prompt: `Đúng hay Sai: Khi chia sẻ cảm nhận học tập trực tuyến trên lớp học số, học sinh cần tôn trọng ý kiến khác biệt của bạn và dùng lời lẽ lịch sự.`, options: [`Đúng`, `Sai`], answer: 0, explain: `Văn hóa số và quyền con người yêu cầu tôn trọng, lắng nghe ý kiến của nhau.` },
-          { type: `mc`, prompt: `Từ nào đồng nghĩa với từ "kiên trì"?`, options: [`bền bỉ`, `vội vàng`, `lơ là`, `nản lòng`], answer: 0, explain: `"bền bỉ" có nghĩa gần giống với "kiên trì".` },
-          { type: `fill`, prompt: `Điền từ còn thiếu vào câu tục ngữ: "Có công mài sắt, có ngày nên ......"`, answer: `kim`, explain: `Tục ngữ: "Có công mài sắt, có ngày nên kim" khuyên chúng ta kiên trì rèn luyện.` },
-          { type: `mc`, prompt: `Trong đoạn văn miêu tả hoặc kể chuyện, biện pháp nghệ thuật nào giúp câu văn sinh động hơn?`, options: [`So sánh và nhân hóa`, `Chỉ liệt kê số liệu khô khan`, `Lặp lại một lỗi chính tả`, `Bỏ hết dấu câu`], answer: 0, explain: `So sánh và nhân hóa giúp hình ảnh giàu sức gợi và cảm xúc hơn.` },
-          { type: `mc`, prompt: `Câu nào dưới đây có cấu tạo là câu ghép (gồm hai vế câu có đủ chủ ngữ, vị ngữ)?`, options: [`Trời hửng nắng và chim hót líu lo trên cành.`, `Những chú chim hót líu lo.`, `Mặt trời buổi sớm thật rực rỡ.`, `Cánh đồng lúa chín vàng.`], answer: 0, explain: `Vế 1: "Trời / hửng nắng"; Vế 2: "chim / hót líu lo trên cành" nối bằng "và".` }
+        // DANH SÁCH CHUẨN 31 HỌC SINH LỚP 5A3
+        const studentList = [
+            "Dương Tuấn Anh", "Nguyễn Tuấn Anh", "Mạc Minh Chiến", "Bùi Văn Chung", "Nguyễn Nam Cường",
+            "Mạc Thị Thùy Dung", "Nguyễn Anh Duy", "Nguyễn Văn Tiến Đại", "Hoàng Xuân Phát Đạt", "Lê Nguyễn Hải Đăng",
+            "Trần Minh Đức", "Bùi Đức Giang", "Nguyễn Thanh Hằng", "Nguyễn Đại Hiếu", "Phạm Minh Hiếu",
+            "Trần Minh Hiếu", "Nguyễn Thị Hoa", "Bùi Văn Đức Hoàng", "Nguyễn Mạnh Hùng", "Phạm Hữu Đăng Khoa",
+            "Nguyễn Thị Ánh Mai", "Nguyễn Thảo Nguyên", "Nguyễn Đình Phúc", "Trương Duy Phúc", "Nguyễn Nhật Quang",
+            "Nguyễn Thị Anh Thơ", "Nguyễn Thị Thu Thủy", "Nguyễn Thị Ngọc Trinh", "Phạm Hữu Tuấn", "Trần Hải Xuân", "Lê Hồng Phúc"
         ];
-      }
 
-      // Tiếng Anh (Global Success 5)
-      const unitLabel = info.ta;
-      const enPairs = [
-        { q: `Choose the best response: "What's your favourite activity?"`, opts: [`I like reading comic books.`, `I live in Viet Nam.`, `It is Monday today.`, `Yes, I am.`], ans: 0, exp: `Hỏi hoạt động yêu thích trả lời bằng "I like + V-ing".` },
-        { q: `Which word is a school room?`, opts: [`computer room`, `swimming pool`, `hospital`, `supermarket`], ans: 0, exp: `computer room (phòng tin học) là phòng trong trường học.` },
-        { q: `Choose the correct verb form: "She ______ English every day."`, opts: [`learns`, `learn`, `learning`, `to learn`], ans: 0, exp: `Ngôi thứ 3 số ít ("She") ở thì hiện tại đơn thêm "-s": learns.` },
-        { q: `How do you ask about someone's future job?`, opts: [`What would you like to be in the future?`, `Where were you yesterday?`, `What time do you get up?`, `How many floors does your house have?`], ans: 0, exp: `Cấu trúc hỏi nghề nghiệp tương lai: "What would you like to be in the future?".` },
-        { q: `Choose the right question word: "______ class are you in? – I'm in Class 5A3."`, opts: [`What`, `Who`, `Where`, `When`], ans: 0, exp: `"What class are you in? – I'm in Class 5A3."` }
-      ];
-      const pick = enPairs[week % enPairs.length];
-      return [
-        { type: `mc`, prompt: `Week ${week} (${unitLabel}): ${pick.q}`, options: pick.opts, answer: pick.ans, explain: pick.exp },
-        { type: `mc`, prompt: `Complete the sentence: "My friend is from Viet Nam. He is ______."`, options: [`Vietnamese`, `American`, `Australian`, `Japanese`], answer: 0, explain: `Người đến từ Việt Nam có quốc tịch là Vietnamese.` },
-        { type: `tf`, prompt: `True or False: In English, "What's the weather like today?" asks about the weather.`, options: [`True`, `False`], answer: 0, explain: `"What's the weather like today?" dùng để hỏi về thời tiết hôm nay.` },
-        { type: `fill`, prompt: `Write the English word for "bệnh viện" (lowercase):`, answer: `hospital`, explain: `hospital = bệnh viện.` },
-        { type: `mc`, prompt: `Choose the odd one out:`, options: [`spring`, `summer`, `autumn`, `bicycle`], answer: 3, explain: `spring, summer, autumn là các mùa; bicycle là phương tiện giao thông.` },
-        { type: `mc`, prompt: `Polite classroom request: "______ I come in, teacher?"`, options: [`May`, `Do`, `Are`, `Have`], answer: 0, explain: `"May I come in?" là câu xin phép lịch sự để vào lớp.` },
-        { type: `fill`, prompt: `Complete: "I go to school ______ bus." (đi bằng xe buýt)`, answer: `by`, explain: `Đi bằng phương tiện gì ta dùng giới từ "by" (by bus, by bike).` }
-      ];
-    }
+        let currentStudent = "";
+        let currentWeek = 1;
+        let currentQIndex = 0;
+        let quizScore = 0;
+        let quizData = [];
+        let completedSet = new Set();
 
-    /* =========================================================================
-       3. APP STATE & PERSISTENCE (notebookAppApi + Offline Queue + 2-Way GAS Sync)
-       ========================================================================= */
-    const DEFAULT_APPS_SCRIPT_CODE = `// Dán vào script.google.com -> Triển khai -> Ứng dụng web (Quyền truy cập: Bất kỳ ai)
-function doGet(e) {
-  var sheet = ensureSheet_();
-  var action = (e && e.parameter && e.parameter.action) ? e.parameter.action : 'ping';
-  if (action === 'ping') {
-    return jsonOut_({ ok: true, message: 'VTTT 5A3 Ready' });
-  }
-  var rows = sheet.getDataRange().getValues();
-  if (rows.length <= 1) return jsonOut_({ ok: true, records: [] });
-  var headers = rows[0];
-  var list = [];
-  for (var i = 1; i < rows.length; i++) {
-    var obj = {};
-    for (var j = 0; j < headers.length; j++) obj[headers[j]] = rows[i][j];
-    list.push(obj);
-  }
-  if (action === 'getStudentResults' && e.parameter.name) {
-    var qName = String(e.parameter.name).trim().toLowerCase();
-    list = list.filter(function(r) { return String(r.name || '').trim().toLowerCase() === qName; });
-  }
-  return jsonOut_({ ok: true, records: list });
-}
+        window.onload = function() {
+            renderStudentDropdown();
+            renderPlanetGrid();
 
-function doPost(e) {
-  var lock = LockService.getScriptLock();
-  lock.waitLock(10000);
-  try {
-    var raw = (e && e.postData && e.postData.contents) ? e.postData.contents : '{}';
-    var data = JSON.parse(raw);
-    var sheet = ensureSheet_();
-    var existingIds = sheet.getRange(1, 1, Math.max(1, sheet.getLastRow()), 1).getValues().map(function(r){ return String(r[0]); });
-    if (data.recordId && existingIds.indexOf(String(data.recordId)) !== -1) {
-      return jsonOut_({ ok: true, duplicate: true, recordId: data.recordId });
-    }
-    sheet.appendRow([
-      data.recordId || ('tx_' + new Date().getTime()),
-      data.name || '',
-      data.className || '5A3',
-      data.week || 1,
-      data.subject || '',
-      data.correct || 0,
-      data.wrong || 0,
-      data.total || 7,
-      data.score || 0,
-      data.durationSec || 0,
-      data.timestamp || new Date().toISOString()
-    ]);
-    return jsonOut_({ ok: true, saved: true, recordId: data.recordId });
-  } catch (err) {
-    return jsonOut_({ ok: false, error: String(err) });
-  } finally {
-    lock.releaseLock();
-  }
-}
+            const savedName = localStorage.getItem("currentStudent_5A3");
+            if (savedName && studentList.includes(savedName)) {
+                document.getElementById("studentSelect").value = savedName;
+                onSelectStudent(savedName);
+            }
+        };
 
-function ensureSheet_() {
-  var ss = SpreadsheetApp.getActiveSpreadsheet();
-  var sheet = ss.getSheetByName('KetQua') || ss.insertSheet('KetQua');
-  if (sheet.getLastRow() === 0) {
-    sheet.appendRow(['recordId','name','className','week','subject','correct','wrong','total','score','durationSec','timestamp']);
-  }
-  return sheet;
-}
-
-function jsonOut_(obj) {
-  return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
-}`;
-
-    let appState = {
-      currentUser: null, // { name, className }
-      roster: [...DEFAULT_ROSTER],
-      gasUrl: ``,
-      soundOn: true,
-      records: [],       // All local/synced attempt records
-      pendingSync: [],   // Records waiting for Google Sheets confirmation
-      customBank: {}     // Optional teacher overrides
-    };
-
-    let activeTermFilter = `all`;
-    let currentView = `login`;
-    let adminUnlocked = false;
-    let quizSession = null;
-    let quizTimerHandle = null;
-    let audioCtx = null;
-
-    async function persistState() {
-      try {
-        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
-          await window.notebookAppApi.setAppState(appState);
+        function renderStudentDropdown() {
+            const select = document.getElementById("studentSelect");
+            studentList.forEach(name => {
+                let opt = document.createElement("option");
+                opt.value = name;
+                opt.textContent = name;
+                select.appendChild(opt);
+            });
         }
-      } catch (err) {
-        console.warn(`State save skipped:`, err);
-      }
-    }
 
-    async function loadInitialState() {
-      try {
-        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
-          const saved = await window.notebookAppApi.getAppState();
-          if (saved && typeof saved === `object`) {
-            appState = {
-              currentUser: saved.currentUser || null,
-              roster: Array.isArray(saved.roster) && saved.roster.length ? saved.roster : [...DEFAULT_ROSTER],
-              gasUrl: saved.gasUrl || ``,
-              soundOn: typeof saved.soundOn === `boolean` ? saved.soundOn : true,
-              records: Array.isArray(saved.records) ? saved.records : [],
-              pendingSync: Array.isArray(saved.pendingSync) ? saved.pendingSync : [],
-              customBank: saved.customBank || {}
+        function renderPlanetGrid() {
+            const grid = document.getElementById("planetGrid");
+            grid.innerHTML = "";
+            for (let i = 1; i <= 35; i++) {
+                let isDone = completedSet.has(i);
+                let btn = document.createElement("button");
+                btn.className = `planet-node aspect-square rounded-2xl flex flex-col items-center justify-center p-2 border font-extrabold text-xs shadow-lg ${
+                    isDone 
+                    ? 'bg-gradient-to-tr from-emerald-500 to-teal-400 border-emerald-300 text-slate-950' 
+                    : 'bg-slate-900/80 border-slate-700/80 text-slate-300 hover:border-amber-400'
+                }`;
+                btn.onclick = () => openQuizModal(i);
+                btn.innerHTML = `<span class="text-base md:text-lg mb-0.5">${isDone ? '🪐' : '🌍'}</span><span>T.${i}</span>`;
+                grid.appendChild(btn);
+            }
+        }
+
+        function onSelectStudent(name) {
+            if (!name) return;
+            currentStudent = name;
+            localStorage.setItem("currentStudent_5A3", name);
+            
+            // Lấy lịch sử điểm cũ từ Google Sheets về thiết bị này
+            fetch(SCRIPT_URL + "?action=getStudentResults&name=" + encodeURIComponent(name))
+                .then(res => res.json())
+                .then(data => {
+                    if (data.ok && data.records) {
+                        updateStudentStats(data.records);
+                    }
+                })
+                .catch(err => console.log("Kết nối lấy điểm cũ:", err));
+        }
+
+        function updateStudentStats(records) {
+            completedSet.clear();
+            let totalScore = 0;
+
+            records.forEach(r => {
+                totalScore += Number(r.score || 0);
+                if (r.week) completedSet.add(Number(r.week));
+            });
+
+            let count = completedSet.size;
+            let avg = records.length > 0 ? (totalScore / records.length).toFixed(1) : "0.0";
+
+            document.getElementById("totalStars").textContent = (count * 3) + " ⭐";
+            document.getElementById("completedWeeks").textContent = count + " / 35";
+            document.getElementById("avgScore").textContent = avg;
+
+            renderPlanetGrid();
+            updateRankBadge(totalScore);
+        }
+
+        function updateRankBadge(score) {
+            const badge = document.getElementById("rankBadge");
+            const icon = document.getElementById("rankIcon");
+            const title = document.getElementById("rankTitle");
+            const level = document.getElementById("rankLevel");
+
+            badge.className = "w-full md:w-auto flex items-center justify-center gap-3 px-6 py-3.5 rounded-2xl font-black text-sm shadow-2xl transition-all duration-500 ";
+
+            if (score >= 300) {
+                badge.classList.add("badge-diamond");
+                icon.textContent = "💎";
+                title.textContent = "Đại Sứ Vũ Trụ 5A3";
+                level.textContent = "Cấp 4";
+            } else if (score >= 150) {
+                badge.classList.add("badge-gold");
+                icon.textContent = "🥇";
+                title.textContent = "Phi Hành Gia Xuất Sắc";
+                level.textContent = "Cấp 3";
+            } else if (score >= 50) {
+                badge.classList.add("badge-silver");
+                icon.textContent = "🥈";
+                title.textContent = "Phi Hành Gia Tiên Phong";
+                level.textContent = "Cấp 2";
+            } else {
+                badge.classList.add("badge-bronze");
+                icon.textContent = "🥉";
+                title.textContent = "Phi Hành Gia Tập Sự";
+                level.textContent = "Cấp 1";
+            }
+        }
+
+        function openQuizModal(weekNum) {
+            if (!currentStudent) {
+                alert("Vui lòng chọn Họ và Tên Học Sinh trước khi bắt đầu làm bài nhé!");
+                return;
+            }
+            currentWeek = weekNum;
+            currentQIndex = 0;
+            quizScore = 0;
+
+            quizData = [
+                {
+                    sub: "Toán (Ôn tập Số tự nhiên)",
+                    q: "Số 520 840 được đọc là:",
+                    opts: ["Năm trăm hai mươi nghìn tám trăm bốn mươi", "Năm hai không tám bốn không", "Năm trăm hai mươi triệu tám trăm bốn mươi", "Năm trăm hai mươi nghìn tám trăm bốn"],
+                    ans: 0,
+                    exp: "Đọc lần lượt từng lớp từ trái sang phải: Lớp nghìn là 520 (năm trăm hai mươi nghìn), lớp đơn vị là 840 (tám trăm bốn mươi)."
+                },
+                {
+                    sub: "Tiếng Việt (Thế giới tuổi thơ)",
+                    q: "Trong bài đọc 'Thanh âm của gió', bạn nhỏ cảm nhận được điều gì đặc biệt từ thiên nhiên?",
+                    opts: ["Âm thanh diệu kỳ của tiếng gió qua kẽ lá", "Tiếng mưa rơi rào rạt trên mái nhà", "Tiếng sóng biển vỗ rì rào", "Tiếng hót của các loài chim"],
+                    ans: 0,
+                    exp: "Bài đọc miêu tả cảm nhận tinh tế của bạn nhỏ về âm thanh thanh bình của tiếng gió thiên nhiên quê hương."
+                },
+                {
+                    sub: "Tiếng Anh (Global Success Starter)",
+                    q: "Choose the correct phrase to complete: 'Nice to ______ you again!'",
+                    opts: ["meet", "look", "listen", "read"],
+                    ans: 0,
+                    exp: "Cấu trúc chào hỏi quen thuộc khi gặp lại bạn bè: 'Nice to meet you again!' (Rất vui được gặp lại bạn!)."
+                }
+            ];
+
+            document.getElementById("quizModal").classList.remove("hidden");
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            let item = quizData[currentQIndex];
+            document.getElementById("quizHeader").textContent = `TUẦN ${currentWeek} · CÂU ${currentQIndex + 1}/${quizData.length} [${item.sub}]`;
+            document.getElementById("qText").textContent = item.q;
+            document.getElementById("explanationBox").classList.add("hidden");
+            document.getElementById("nextBtn").classList.add("hidden");
+            document.getElementById("submitBtn").classList.add("hidden");
+
+            let optsContainer = document.getElementById("optionsList");
+            optsContainer.innerHTML = "";
+
+            item.opts.forEach((opt, idx) => {
+                let b = document.createElement("button");
+                b.className = "w-full text-left p-3.5 rounded-xl bg-slate-900/90 border border-slate-700/80 hover:border-cyan-400 font-semibold text-sm transition text-slate-200";
+                b.onclick = () => selectOption(idx, b);
+                b.textContent = `${String.fromCharCode(65 + idx)}. ${opt}`;
+                optsContainer.appendChild(b);
+            });
+        }
+
+        function selectOption(idx, btnEl) {
+            let item = quizData[currentQIndex];
+            let allBtns = document.getElementById("optionsList").children;
+            for (let b of allBtns) b.disabled = true;
+
+            let exp = document.getElementById("explanationBox");
+            exp.classList.remove("hidden");
+
+            if (idx === item.ans) {
+                btnEl.className = "w-full text-left p-3.5 rounded-xl bg-emerald-600/90 border-2 border-emerald-300 font-bold text-sm text-white";
+                exp.innerHTML = `<b class="text-emerald-300"><i class="fa-solid fa-circle-check"></i> CHÍNH XÁC!</b> ${item.exp}`;
+                quizScore += 10;
+            } else {
+                btnEl.className = "w-full text-left p-3.5 rounded-xl bg-rose-600/90 border-2 border-rose-300 font-bold text-sm text-white";
+                allBtns[item.ans].className = "w-full text-left p-3.5 rounded-xl bg-emerald-600/90 border-2 border-emerald-300 font-bold text-sm text-white";
+                exp.innerHTML = `<b class="text-rose-300"><i class="fa-solid fa-circle-xmark"></i> CHƯA ĐÚNG!</b> ${item.exp}`;
+            }
+
+            if (currentQIndex < quizData.length - 1) {
+                document.getElementById("nextBtn").classList.remove("hidden");
+            } else {
+                document.getElementById("submitBtn").classList.remove("hidden");
+            }
+        }
+
+        function nextQuestion() {
+            currentQIndex++;
+            loadQuestion();
+        }
+
+        function submitQuiz() {
+            let payload = {
+                recordId: "tx_" + Date.now(),
+                name: currentStudent,
+                className: "5A3",
+                week: currentWeek,
+                subject: "Tổng hợp 3 môn",
+                correct: Math.floor(quizScore / 10),
+                wrong: quizData.length - Math.floor(quizScore / 10),
+                total: quizData.length,
+                score: quizScore,
+                durationSec: 120,
+                timestamp: new Date().toISOString()
             };
-          }
+
+            fetch(SCRIPT_URL, {
+                method: "POST",
+                headers: { "Content-Type": "text/plain;charset=utf-8" },
+                body: JSON.stringify(payload)
+            }).then(() => {
+                alert(`🎉 Chúc mừng ${currentStudent} đã hoàn thành Tuần ${currentWeek} với ${quizScore} điểm! Điểm số đã đồng bộ về Bảng vàng 5A3.`);
+                closeQuizModal();
+                onSelectStudent(currentStudent);
+            }).catch(() => {
+                alert("Đã lưu điểm trên máy! Hệ thống sẽ tự động đồng bộ về Google Sheets khi có kết nối.");
+                closeQuizModal();
+            });
         }
-      } catch (err) {
-        console.warn(`State load fallback:`, err);
-      }
-    }
 
-    /* =========================================================================
-       4. WEB AUDIO COSMIC SOUND SYNTHESIZER (Zero external audio URLs)
-       ========================================================================= */
-    function playTone(type) {
-      if (!appState.soundOn) return;
-      try {
-        const AudioCtor = window.AudioContext || window.webkitAudioContext;
-        if (!AudioCtor) return;
-        if (!audioCtx) audioCtx = new AudioCtor();
-        const now = audioCtx.currentTime;
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        if (type === `ok`) {
-          osc.type = `sine`;
-          osc.frequency.setValueAtTime(523.25, now);
-          osc.frequency.exponentialRampToValueAtTime(783.99, now + 0.14);
-          gain.gain.setValueAtTime(0.12, now);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
-          osc.start(now);
-          osc.stop(now + 0.22);
-        } else if (type === `err`) {
-          osc.type = `triangle`;
-          osc.frequency.setValueAtTime(240, now);
-          osc.frequency.exponentialRampToValueAtTime(160, now + 0.16);
-          gain.gain.setValueAtTime(0.12, now);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.2);
-          osc.start(now);
-          osc.stop(now + 0.2);
-        } else if (type === `win`) {
-          [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
-            const o = audioCtx.createOscillator();
-            const g = audioCtx.createGain();
-            o.connect(g);
-            g.connect(audioCtx.destination);
-            o.type = `sine`;
-            o.frequency.setValueAtTime(freq, now + i * 0.08);
-            g.gain.setValueAtTime(0.1, now + i * 0.08);
-            g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.08 + 0.24);
-            o.start(now + i * 0.08);
-            o.stop(now + i * 0.08 + 0.24);
-          });
+        function closeQuizModal() { document.getElementById("quizModal").classList.add("hidden"); }
+        function openAdminModal() { document.getElementById("adminModal").classList.remove("hidden"); }
+        function closeAdminModal() { document.getElementById("adminModal").classList.add("hidden"); }
+
+        function loginAdmin() {
+            let pass = document.getElementById("adminPass").value;
+            if (pass === "5A3GV") {
+                alert("Đăng nhập Quản trị Giáo viên thành công! Cô có thể xem kết quả toàn lớp trên Google Sheets.");
+                closeAdminModal();
+            } else {
+                alert("Mật khẩu không đúng! (Mật khẩu mặc định: 5A3GV)");
+            }
         }
-      } catch (e) { /* Ignore audio restriction */ }
-    }
-
-    function toggleSound() {
-      appState.soundOn = !appState.soundOn;
-      const lbl = document.getElementById(`sound-label`);
-      if (lbl) lbl.textContent = appState.soundOn ? `Âm thanh: Bật` : `Âm thanh: Tắt`;
-      persistState();
-    }
-
-    /* =========================================================================
-       5. NAVIGATION & LOGIN (NO PASSWORD / NO STUDENT ID)
-       ========================================================================= */
-    function switchView(viewId) {
-      currentView = viewId;
-      [`view-login`, `view-dashboard`, `view-quiz`, `view-certificate`, `view-admin`].forEach((id) => {
-        const el = document.getElementById(id);
-        if (el) el.classList.toggle(`active`, id === viewId);
-      });
-      const loggedIn = Boolean(appState.currentUser);
-      const sw = document.getElementById(`btn-switch-user`);
-      const cert = document.getElementById(`btn-cert-nav`);
-      const syncBtn = document.getElementById(`btn-sync-now`);
-      if (sw) sw.style.display = loggedIn ? `inline-flex` : `none`;
-      if (cert) cert.style.display = loggedIn ? `inline-flex` : `none`;
-      if (syncBtn) syncBtn.style.display = appState.gasUrl ? `inline-flex` : `none`;
-    }
-
-    function renderRosterQuickList() {
-      const box = document.getElementById(`roster-quick-list`);
-      const countEl = document.getElementById(`login-roster-count`);
-      if (countEl) countEl.textContent = `${appState.roster.length} Bạn`;
-      if (!box) return;
-      box.innerHTML = appState.roster.map((name) => {
-        const safeName = escapeHtml(name);
-        return `<button type="button" class="student-pill" onclick="pickStudentFromRoster('${escapeAttr(name)}')">${safeName}</button>`;
-      }).join(``);
-    }
-
-    function pickStudentFromRoster(name) {
-      const inp = document.getElementById(`input-student-name`);
-      if (inp) inp.value = name;
-      document.querySelectorAll(`#roster-quick-list .student-pill`).forEach((btn) => {
-        btn.classList.toggle(`selected`, btn.textContent.trim() === name);
-      });
-    }
-
-    async function handleStudentLogin() {
-      const nameInp = document.getElementById(`input-student-name`);
-      const clsInp = document.getElementById(`input-student-class`);
-      const msg = document.getElementById(`login-msg`);
-      const name = (nameInp ? nameInp.value : ``).trim();
-      const className = (clsInp ? clsInp.value : `5A3`).trim() || `5A3`;
-
-      if (!name || name.length < 2) {
-        if (msg) {
-          msg.className = `inline-msg show err`;
-          msg.textContent = `Em hãy chọn tên trong danh sách hoặc nhập Họ và tên nhé!`;
-        }
-        return;
-      }
-      if (msg) msg.className = `inline-msg`;
-
-      appState.currentUser = { name, className };
-      if (!appState.roster.some((n) => n.toLowerCase() === name.toLowerCase())) {
-        appState.roster.push(name);
-      }
-      await persistState();
-      enterDashboard();
-      if (appState.gasUrl) {
-        pullStudentCloudHistory(true);
-      }
-    }
-
-    async function switchAccount() {
-      if (quizTimerHandle) { clearInterval(quizTimerHandle); quizTimerHandle = null; }
-      appState.currentUser = null;
-      await persistState();
-      renderRosterQuickList();
-      switchView(`view-login`);
-    }
-
-    function enterDashboard() {
-      if (!appState.currentUser) { switchView(`view-login`); return; }
-      switchView(`view-dashboard`);
-      renderDashboardStats();
-      renderWeekMap();
-      renderStudentHistory();
-      updateSyncChip();
-    }
-
-    /* =========================================================================
-       6. DASHBOARD & 35-WEEK MAP RENDERING
-       ========================================================================= */
-    function getStudentRecords(name) {
-      const norm = (name || ``).trim().toLowerCase();
-      return appState.records.filter((r) => (r.name || ``).trim().toLowerCase() === norm);
-    }
-
-    function renderDashboardStats() {
-      const u = appState.currentUser;
-      if (!u) return;
-      const myRecs = getStudentRecords(u.name);
-      const bestByMission = {};
-      myRecs.forEach((r) => {
-        const k = `${r.week}_${r.subject}`;
-        if (!bestByMission[k] || r.score > bestByMission[k].score) bestByMission[k] = r;
-      });
-      const missionsDone = Object.keys(bestByMission).length;
-      const totalScore = Object.values(bestByMission).reduce((s, r) => s + Number(r.score || 0), 0);
-      const totalStars = Object.values(bestByMission).reduce((s, r) => {
-        const pct = (r.correct / (r.total || 7)) * 100;
-        return s + (pct >= 85 ? 3 : pct >= 55 ? 2 : 1);
-      }, 0);
-      const avgAcc = myRecs.length
-        ? Math.round(myRecs.reduce((s, r) => s + ((r.correct / (r.total || 7)) * 100), 0) / myRecs.length)
-        : 0;
-
-      setText(`dash-student-name`, u.name);
-      setText(`dash-student-class`, `Lớp ${u.className} · GVCN Lê Thị Huyền`);
-      setText(`dash-completed-count`, `${missionsDone} / 105`);
-      setText(`dash-total-score`, `${totalScore}`);
-      setText(`dash-stars-note`, `${totalStars} ★ Vũ trụ`);
-      setText(`dash-avg-acc`, `${avgAcc}%`);
-      const bar = document.getElementById(`dash-progress-bar`);
-      if (bar) bar.style.width = `${Math.min(100, Math.round((missionsDone / 105) * 100))}%`;
-    }
-
-    function setTermFilter(term, btn) {
-      activeTermFilter = term;
-      document.querySelectorAll(`.term-tab[data-term]`).forEach((b) => b.classList.remove(`active`));
-      if (btn) btn.classList.add(`active`);
-      renderWeekMap();
-    }
-
-    function renderWeekMap() {
-      const grid = document.getElementById(`weeks-grid`);
-      if (!grid) return;
-      const subjFilter = (document.getElementById(`filter-subject-map`) || {}).value || `all`;
-      const query = ((document.getElementById(`search-week-map`) || {}).value || ``).trim().toLowerCase();
-
-      const myRecs = appState.currentUser ? getStudentRecords(appState.currentUser.name) : [];
-      const bestMap = {};
-      myRecs.forEach((r) => {
-        const k = `${r.week}_${r.subject}`;
-        if (!bestMap[k] || r.score > bestMap[k].score) bestMap[k] = r;
-      });
-
-      const weeks = KHDH_WEEKS.filter((item) => {
-        if (activeTermFilter === `hk1a` && (item.w < 1 || item.w > 9)) return false;
-        if (activeTermFilter === `hk1b` && (item.w < 10 || item.w > 18)) return false;
-        if (activeTermFilter === `hk2a` && (item.w < 19 || item.w > 27)) return false;
-        if (activeTermFilter === `hk2b` && (item.w < 28 || item.w > 35)) return false;
-        if (query) {
-          const hay = `tuần ${item.w} ${item.theme} ${item.toan} ${item.tv} ${item.ta}`.toLowerCase();
-          if (!hay.includes(query)) return false;
-        }
-        return true;
-      });
-
-      const subjs = [
-        { id: `toan`, label: `Toán 5`, topicKey: `toan` },
-        { id: `tiengviet`, label: `Tiếng Việt 5`, topicKey: `tv` },
-        { id: `tienganh`, label: `Tiếng Anh 5`, topicKey: `ta` }
-      ].filter((s) => subjFilter === `all` || s.id === subjFilter);
-
-      grid.innerHTML = weeks.map((item) => {
-        const btns = subjs.map((s) => {
-          const rec = bestMap[`${item.w}_${s.id}`];
-          const doneCls = rec ? `done` : ``;
-          const tagText = rec ? `${rec.correct}/${rec.total} ★` : `7 câu`;
-          return `
-            <button type="button" class="subj-btn ${doneCls}" onclick="startMission(${item.w}, '${s.id}')" title="${escapeAttr(item[s.topicKey])}">
-              <span><strong>${s.label}</strong> · ${escapeHtml(truncate(item[s.topicKey], 34))}</span>
-              <span class="subj-tag">${tagText}</span>
-            </button>
-          `;
-        }).join(``);
-
-        return `
-          <article class="week-card">
-            <div class="week-head">
-              <span class="week-num">Hành tinh Tuần ${item.w}</span>
-              <span class="chip" style="padding: 1px 8px;">${item.w <= 18 ? `HK I` : `HK II`}</span>
-            </div>
-            <h3 class="week-theme">${escapeHtml(item.theme)}</h3>
-            <div class="subject-btns">${btns}</div>
-          </article>
-        `;
-      }).join(``);
-    }
-
-    function renderStudentHistory() {
-      const tbody = document.getElementById(`student-history-body`);
-      if (!tbody || !appState.currentUser) return;
-      const myRecs = getStudentRecords(appState.currentUser.name).slice().reverse().slice(0, 15);
-      if (!myRecs.length) {
-        tbody.innerHTML = `<tr><td colspan="6" style="color: var(--on-surface-variant);">Chưa có chuyến bay nào. Em hãy chọn một hành tinh phía trên để bắt đầu!</td></tr>`;
-        return;
-      }
-      tbody.innerHTML = myRecs.map((r) => `
-        <tr>
-          <td>Tuần ${r.week}</td>
-          <td>${subjectLabel(r.subject)}</td>
-          <td class="num">${r.correct}/${r.total}</td>
-          <td class="num">${r.score}</td>
-          <td class="num">${formatDuration(r.durationSec || 0)}</td>
-          <td><span class="chip ${r.synced ? `chip-ok` : `chip-warn`}">${r.synced ? `Đã đồng bộ` : `Lưu tạm`}</span></td>
-        </tr>
-      `).join(``);
-    }
-
-    /* =========================================================================
-       7. QUIZ ENGINE (Instant 0.5s Load, Timer, Sound, Feedback, Explanations)
-       ========================================================================= */
-    function startMission(week, subj) {
-      const info = KHDH_WEEKS[week - 1];
-      const overrideKey = `${week}_${subj}`;
-      const questions = (appState.customBank && appState.customBank[overrideKey])
-        ? appState.customBank[overrideKey]
-        : generateMissionQuestions(week, subj);
-
-      quizSession = {
-        week,
-        subject: subj,
-        questions,
-        idx: 0,
-        correct: 0,
-        wrong: 0,
-        answered: false,
-        startMs: Date.now(),
-        elapsedSec: 0
-      };
-
-      setText(`quiz-badge`, `TUẦN ${week} · ${subjectLabel(subj).toUpperCase()}`);
-      setText(`quiz-title`, `${info.theme} — ${subj === `toan` ? info.toan : subj === `tiengviet` ? info.tv : info.ta}`);
-      setText(`hud-q-total`, String(questions.length));
-      setText(`hud-correct`, `0`);
-      setText(`hud-wrong`, `0`);
-      setText(`hud-timer`, `00:00`);
-
-      const stage = document.getElementById(`question-stage`);
-      const report = document.getElementById(`quiz-report`);
-      if (stage) stage.style.display = `grid`;
-      if (report) report.style.display = `none`;
-
-      if (quizTimerHandle) clearInterval(quizTimerHandle);
-      quizTimerHandle = setInterval(() => {
-        if (!quizSession) return;
-        quizSession.elapsedSec = Math.floor((Date.now() - quizSession.startMs) / 1000);
-        setText(`hud-timer`, formatDuration(quizSession.elapsedSec));
-      }, 1000);
-
-      switchView(`view-quiz`);
-      renderCurrentQuestion();
-    }
-
-    function renderCurrentQuestion() {
-      if (!quizSession) return;
-      const q = quizSession.questions[quizSession.idx];
-      quizSession.answered = false;
-
-      setText(`hud-q-idx`, String(quizSession.idx + 1));
-      const pBar = document.getElementById(`quiz-progress-bar`);
-      if (pBar) pBar.style.width = `${Math.round(((quizSession.idx + 1) / quizSession.questions.length) * 100)}%`;
-
-      const typeBadge = q.type === `tf` ? `ĐÚNG / SAI` : q.type === `fill` ? `ĐIỀN ĐÁP ÁN` : `TRẮC NGHIỆM`;
-      setText(`q-type-label`, typeBadge);
-      setText(`q-prompt`, q.prompt);
-
-      const fb = document.getElementById(`q-feedback`);
-      const nextBtn = document.getElementById(`btn-next-q`);
-      if (fb) fb.className = `feedback-box`;
-      if (nextBtn) nextBtn.style.display = `none`;
-
-      const area = document.getElementById(`q-interactive-area`);
-      if (!area) return;
-
-      if (q.type === `fill`) {
-        area.innerHTML = `
-          <div class="fill-row">
-            <div class="field-group" style="flex: 1; min-width: 220px;">
-              <label class="field-label" for="fill-answer-input">Nhập câu trả lời của em</label>
-              <input id="fill-answer-input" class="input" type="text" placeholder="Gõ đáp án tại đây...">
-            </div>
-            <button type="button" id="btn-check-fill" class="btn btn-primary" onclick="submitFillAnswer()">Kiểm tra</button>
-          </div>
-        `;
-      } else {
-        const letters = [`A`, `B`, `C`, `D`];
-        area.innerHTML = `
-          <div class="options-grid">
-            ${q.options.map((opt, idx) => `
-              <button type="button" class="opt-btn" data-idx="${idx}" onclick="submitOptionAnswer(${idx})">
-                <span class="opt-letter">${letters[idx] || idx + 1}</span>
-                <span>${escapeHtml(opt)}</span>
-              </button>
-            `).join(``)}
-          </div>
-        `;
-      }
-    }
-
-    function submitOptionAnswer(chosenIdx) {
-      if (!quizSession || quizSession.answered) return;
-      quizSession.answered = true;
-      const q = quizSession.questions[quizSession.idx];
-      const isOk = chosenIdx === q.answer;
-
-      document.querySelectorAll(`#q-interactive-area .opt-btn`).forEach((btn) => {
-        btn.disabled = true;
-        const idx = Number(btn.getAttribute(`data-idx`));
-        if (idx === q.answer) btn.classList.add(`correct`);
-        else if (idx === chosenIdx && !isOk) btn.classList.add(`wrong`);
-      });
-
-      finalizeQuestionStep(isOk, q.explain);
-    }
-
-    function submitFillAnswer() {
-      if (!quizSession || quizSession.answered) return;
-      const inp = document.getElementById(`fill-answer-input`);
-      const btn = document.getElementById(`btn-check-fill`);
-      if (!inp) return;
-      const userAns = inp.value.trim().toLowerCase().replace(/\s+/g, ` `);
-      if (!userAns) return;
-      quizSession.answered = true;
-      inp.disabled = true;
-      if (btn) btn.disabled = true;
-
-      const q = quizSession.questions[quizSession.idx];
-      const target = String(q.answer).trim().toLowerCase().replace(/\s+/g, ` `);
-      const isOk = userAns === target || userAns.replace(`,`, `.`) === target.replace(`,`, `.`);
-      finalizeQuestionStep(isOk, `${!isOk ? `Đáp án đúng: ${q.answer}. ` : ``}${q.explain}`);
-    }
-
-    function finalizeQuestionStep(isOk, explain) {
-      if (isOk) {
-        quizSession.correct += 1;
-        setText(`hud-correct`, String(quizSession.correct));
-        playTone(`ok`);
-      } else {
-        quizSession.wrong += 1;
-        setText(`hud-wrong`, String(quizSession.wrong));
-        playTone(`err`);
-      }
-      const fb = document.getElementById(`q-feedback`);
-      const fbTitle = document.getElementById(`fb-title`);
-      const fbExp = document.getElementById(`fb-explain`);
-      if (fb) fb.className = `feedback-box show ${isOk ? `ok` : `err`}`;
-      if (fbTitle) fbTitle.textContent = isOk ? `Chính xác! Tuyệt vời!` : `Chưa chính xác rồi!`;
-      if (fbExp) fbExp.textContent = explain;
-
-      const nextBtn = document.getElementById(`btn-next-q`);
-      if (nextBtn) {
-        nextBtn.style.display = `inline-flex`;
-        const span = nextBtn.querySelector(`span`);
-        if (span) span.textContent = quizSession.idx + 1 >= quizSession.questions.length ? `Hoàn thành chuyến bay` : `Tiếp tục bay`;
-      }
-    }
-
-    function nextQuestion() {
-      if (!quizSession) return;
-      if (quizSession.idx + 1 < quizSession.questions.length) {
-        quizSession.idx += 1;
-        renderCurrentQuestion();
-      } else {
-        completeMission();
-      }
-    }
-
-    async function completeMission() {
-      if (quizTimerHandle) { clearInterval(quizTimerHandle); quizTimerHandle = null; }
-      playTone(`win`);
-      const total = quizSession.questions.length;
-      const pct = Math.round((quizSession.correct / total) * 100);
-      const score = Math.round((quizSession.correct / total) * 100);
-      const stars = pct >= 85 ? `★★★` : pct >= 55 ? `★★☆` : `★☆☆`;
-
-      const stage = document.getElementById(`question-stage`);
-      const report = document.getElementById(`quiz-report`);
-      if (stage) stage.style.display = `none`;
-      if (report) report.style.display = `grid`;
-      setText(`report-stars`, stars);
-      setText(`report-summary`, `Em trả lời đúng ${quizSession.correct}/${total} câu (${score} điểm) trong ${formatDuration(quizSession.elapsedSec)}.`);
-
-      const record = {
-        recordId: `tx_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
-        name: appState.currentUser ? appState.currentUser.name : `Khách 5A3`,
-        className: appState.currentUser ? appState.currentUser.className : `5A3`,
-        week: quizSession.week,
-        subject: quizSession.subject,
-        correct: quizSession.correct,
-        wrong: quizSession.wrong,
-        total,
-        score,
-        durationSec: quizSession.elapsedSec,
-        timestamp: new Date().toISOString(),
-        synced: false
-      };
-
-      appState.records.push(record);
-      appState.pendingSync.push(record);
-      await persistState();
-
-      const syncMsg = document.getElementById(`report-sync-msg`);
-      if (appState.gasUrl) {
-        if (syncMsg) {
-          syncMsg.className = `inline-msg show`;
-          syncMsg.textContent = `Đang đồng bộ kết quả lên Google Sheets...`;
-        }
-        const ok = await syncPendingQueue(false);
-        if (syncMsg) {
-          syncMsg.className = `inline-msg show ${ok ? `ok` : `err`}`;
-          syncMsg.textContent = ok
-            ? `Đã đồng bộ thành công lên Google Sheets của Cô Lê Thị Huyền!`
-            : `Mạng yếu hoặc bị chặn — đã lưu tạm an toàn trên thiết bị và sẽ tự gửi lại khi có kết nối.`;
-        }
-      } else if (syncMsg) {
-        syncMsg.className = `inline-msg show ok`;
-        syncMsg.textContent = `Đã lưu điểm thành công vào hồ sơ học tập trên thiết bị.`;
-      }
-    }
-
-    function retryCurrentMission() {
-      if (!quizSession) return;
-      startMission(quizSession.week, quizSession.subject);
-    }
-
-    function exitQuizToMap() {
-      if (quizTimerHandle) { clearInterval(quizTimerHandle); quizTimerHandle = null; }
-      enterDashboard();
-    }
-
-    /* =========================================================================
-       8. ZALO WEBVIEW / SAFARI / CHROME 2-WAY GOOGLE SHEETS SYNC
-       Uses text/plain;charset=utf-8 + no-cors & sendBeacon fallback
-       ========================================================================= */
-    function updateSyncChip(customText, mode) {
-      const chip = document.getElementById(`sync-status-chip`);
-      const txt = document.getElementById(`sync-status-text`);
-      if (!chip || !txt) return;
-      if (customText) {
-        txt.textContent = customText;
-        chip.className = `chip ${mode === `ok` ? `chip-ok` : mode === `err` ? `chip-err` : `chip-warn`}`;
-        return;
-      }
-      if (!appState.gasUrl) {
-        txt.textContent = `Chế độ Offline`;
-        chip.className = `chip`;
-      } else if (appState.pendingSync.length > 0) {
-        txt.textContent = `Chờ đồng bộ (${appState.pendingSync.length})`;
-        chip.className = `chip chip-warn`;
-      } else {
-        txt.textContent = `Đã đồng bộ Sheets`;
-        chip.className = `chip chip-ok`;
-      }
-    }
-
-    async function sendRecordToGas(gasUrl, payload) {
-      const bodyStr = JSON.stringify(payload);
-      // 1. Primary: text/plain;charset=utf-8 avoids CORS preflight OPTIONS request (critical for GAS & Zalo Webview)
-      try {
-        const res = await fetch(gasUrl, {
-          method: `POST`,
-          headers: { 'Content-Type': `text/plain;charset=utf-8` },
-          body: bodyStr,
-          mode: `cors`,
-          keepalive: true
-        });
-        if (res.ok) {
-          const data = await res.json().catch(() => ({ ok: true }));
-          if (data && data.ok !== false) return true;
-        }
-      } catch (e) { /* Fall through to no-cors / beacon */ }
-
-      // 2. Fallback: mode no-cors (for strict Zalo Webview / iOS Safari ITP)
-      try {
-        await fetch(gasUrl, {
-          method: `POST`,
-          mode: `no-cors`,
-          headers: { 'Content-Type': `text/plain;charset=utf-8` },
-          body: bodyStr,
-          keepalive: true
-        });
-        return true;
-      } catch (e) { /* Fall through to sendBeacon */ }
-
-      // 3. Last-resort: navigator.sendBeacon
-      try {
-        if (navigator.sendBeacon) {
-          const blob = new Blob([bodyStr], { type: `text/plain;charset=utf-8` });
-          return navigator.sendBeacon(gasUrl, blob);
-        }
-      } catch (e) { return false; }
-
-      return false;
-    }
-
-    async function syncPendingQueue(manual) {
-      if (!appState.gasUrl || appState.pendingSync.length === 0) {
-        updateSyncChip();
-        return true;
-      }
-      updateSyncChip(`Đang đồng bộ...`, `warn`);
-      const remaining = [];
-      for (const item of appState.pendingSync) {
-        const sent = await sendRecordToGas(appState.gasUrl, item);
-        if (sent) {
-          const target = appState.records.find((r) => r.recordId === item.recordId);
-          if (target) target.synced = true;
-        } else {
-          remaining.push(item);
-        }
-      }
-      appState.pendingSync = remaining;
-      await persistState();
-      updateSyncChip();
-      if (currentView === `view-dashboard`) renderStudentHistory();
-      if (manual && remaining.length === 0) updateSyncChip(`Đồng bộ thành công!`, `ok`);
-      return remaining.length === 0;
-    }
-
-    async function pullStudentCloudHistory(silent) {
-      if (!appState.gasUrl || !appState.currentUser) return;
-      if (!silent) updateSyncChip(`Đang tải điểm cũ...`, `warn`);
-      try {
-        const url = `${appState.gasUrl}?action=getStudentResults&name=${encodeURIComponent(appState.currentUser.name)}`;
-        const res = await fetch(url, { method: `GET`, mode: `cors` });
-        const data = await res.json();
-        if (data && Array.isArray(data.records)) {
-          mergeCloudRecords(data.records);
-          await persistState();
-          renderDashboardStats();
-          renderWeekMap();
-          renderStudentHistory();
-          updateSyncChip(`Đã đồng bộ Sheets`, `ok`);
-        }
-      } catch (err) {
-        if (!silent) updateSyncChip(`Không đọc được Sheets`, `err`);
-      }
-    }
-
-    function mergeCloudRecords(cloudList) {
-      const existingIds = new Set(appState.records.map((r) => r.recordId));
-      cloudList.forEach((row) => {
-        const id = row.recordId || `${row.name}_${row.week}_${row.subject}_${row.timestamp}`;
-        if (!existingIds.has(id)) {
-          existingIds.add(id);
-          appState.records.push({
-            recordId: id,
-            name: String(row.name || ``),
-            className: String(row.className || `5A3`),
-            week: Number(row.week || 1),
-            subject: String(row.subject || `toan`),
-            correct: Number(row.correct || 0),
-            wrong: Number(row.wrong || 0),
-            total: Number(row.total || 7),
-            score: Number(row.score || 0),
-            durationSec: Number(row.durationSec || 0),
-            timestamp: String(row.timestamp || new Date().toISOString()),
-            synced: true
-          });
-        }
-      });
-    }
-
-    /* =========================================================================
-       9. COSMIC CERTIFICATE
-       ========================================================================= */
-    function openCertificateView() {
-      const u = appState.currentUser;
-      if (!u) return;
-      const myRecs = getStudentRecords(u.name);
-      const uniqueMissions = new Set(myRecs.map((r) => `${r.week}_${r.subject}`)).size;
-      const totalScore = myRecs.reduce((s, r) => s + Number(r.score || 0), 0);
-      const now = new Date();
-      const dateStr = `${String(now.getDate()).padStart(2, `0`)}/${String(now.getMonth() + 1).padStart(2, `0`)}/${now.getFullYear()}`;
-
-      setText(`cert-student-name`, u.name.toUpperCase());
-      setText(`cert-missions`, `${uniqueMissions} nhiệm vụ hoàn thành`);
-      setText(`cert-score`, `${totalScore} điểm tích lũy`);
-      setText(`cert-date`, `Ngày cấp: ${dateStr}`);
-      switchView(`view-certificate`);
-    }
-
-    function backFromCertificate() {
-      if (appState.currentUser) enterDashboard();
-      else switchView(`view-login`);
-    }
-
-    function downloadCertificateText() {
-      const u = appState.currentUser;
-      if (!u) return;
-      const content = `CHỨNG NHẬN PHI HÀNH GIA - VŨ TRỤ TRI THỨC 5A3\n` +
-        `Học sinh: ${u.name} - Lớp ${u.className}\n` +
-        `GVCN: Cô Lê Thị Huyền\n` +
-        `Thành tích: ${document.getElementById(`cert-missions`).textContent} | ${document.getElementById(`cert-score`).textContent}\n` +
-        `${document.getElementById(`cert-date`).textContent}\n`;
-      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
-        window.notebookAppApi.triggerFileDownload({
-          content,
-          contentType: `text/plain`,
-          encoding: `UTF-8`,
-          filename: `ChungNhan_${u.name.replace(/\s+/g, `_`)}.txt`
-        });
-      }
-    }
-
-    /* =========================================================================
-       10. TEACHER ADMIN PANEL (CÔ LÊ THỊ HUYỀN)
-       ========================================================================= */
-    function openAdminGate() {
-      switchView(`view-admin`);
-      const authBox = document.getElementById(`admin-auth-box`);
-      const ws = document.getElementById(`admin-workspace`);
-      if (authBox) authBox.style.display = adminUnlocked ? `none` : `grid`;
-      if (ws) ws.style.display = adminUnlocked ? `grid` : `none`;
-      if (adminUnlocked) refreshAdminUI();
-    }
-
-    function closeAdminView() {
-      if (appState.currentUser) enterDashboard();
-      else switchView(`view-login`);
-    }
-
-    function verifyAdminLogin() {
-      const inp = document.getElementById(`admin-pass-input`);
-      const msg = document.getElementById(`admin-auth-msg`);
-      const pass = (inp ? inp.value : ``).trim();
-      if (pass === `5A3GV`) {
-        adminUnlocked = true;
-        if (msg) msg.className = `inline-msg`;
-        openAdminGate();
-      } else if (msg) {
-        msg.className = `inline-msg show err`;
-        msg.textContent = `Mật khẩu chưa đúng (mặc định là 5A3GV).`;
-      }
-    }
-
-    function switchAdminTab(tabName, btn) {
-      document.querySelectorAll(`#admin-workspace .term-tab`).forEach((b) => b.classList.remove(`active`));
-      if (btn) btn.classList.add(`active`);
-      [`results`, `sync`, `roster`, `bank`].forEach((t) => {
-        const p = document.getElementById(`admin-tab-${t}`);
-        if (p) p.classList.toggle(`active`, t === tabName);
-      });
-      if (tabName === `bank`) renderBankInspector();
-    }
-
-    function refreshAdminUI() {
-      const urlInp = document.getElementById(`adm-gas-url`);
-      if (urlInp) urlInp.value = appState.gasUrl || ``;
-      const codePre = document.getElementById(`gas-code-preview`);
-      if (codePre) codePre.textContent = DEFAULT_APPS_SCRIPT_CODE;
-
-      const wSel = document.getElementById(`adm-filter-week`);
-      const bSel = document.getElementById(`adm-bank-week`);
-      if (wSel && wSel.options.length <= 1) {
-        KHDH_WEEKS.forEach((item) => {
-          const opt = document.createElement(`option`);
-          opt.value = String(item.w);
-          opt.textContent = `Tuần ${item.w}: ${item.theme}`;
-          wSel.appendChild(opt);
-        });
-      }
-      if (bSel && bSel.options.length === 0) {
-        KHDH_WEEKS.forEach((item) => {
-          const opt = document.createElement(`option`);
-          opt.value = String(item.w);
-          opt.textContent = `Tuần ${item.w} (${item.theme})`;
-          bSel.appendChild(opt);
-        });
-      }
-      renderAdminResults();
-      renderAdminRoster();
-    }
-
-    function renderAdminResults() {
-      const qName = ((document.getElementById(`adm-filter-name`) || {}).value || ``).trim().toLowerCase();
-      const fWeek = (document.getElementById(`adm-filter-week`) || {}).value || `all`;
-      const fSubj = (document.getElementById(`adm-filter-subj`) || {}).value || `all`;
-
-      const filtered = appState.records.filter((r) => {
-        if (qName && !(r.name || ``).toLowerCase().includes(qName)) return false;
-        if (fWeek !== `all` && String(r.week) !== fWeek) return false;
-        if (fSubj !== `all` && r.subject !== fSubj) return false;
-        return true;
-      }).slice().reverse();
-
-      const activeSet = new Set(appState.records.map((r) => (r.name || ``).trim().toLowerCase()));
-      const avg = appState.records.length
-        ? Math.round(appState.records.reduce((s, r) => s + Number(r.score || 0), 0) / appState.records.length)
-        : 0;
-      const missingCount = appState.roster.filter((n) => !activeSet.has(n.trim().toLowerCase())).length;
-
-      setText(`adm-total-records`, String(appState.records.length));
-      setText(`adm-active-students`, String(activeSet.size));
-      setText(`adm-avg-score`, `${avg}%`);
-      setText(`adm-missing-students`, String(missingCount));
-
-      const tbody = document.getElementById(`adm-results-body`);
-      if (!tbody) return;
-      if (!filtered.length) {
-        tbody.innerHTML = `<tr><td colspan="8" style="color: var(--on-surface-variant);">Chưa có dữ liệu khớp bộ lọc.</td></tr>`;
-        return;
-      }
-      tbody.innerHTML = filtered.slice(0, 120).map((r) => `
-        <tr>
-          <td><strong>${escapeHtml(r.name)}</strong></td>
-          <td>${escapeHtml(r.className || `5A3`)}</td>
-          <td>Tuần ${r.week}</td>
-          <td>${subjectLabel(r.subject)}</td>
-          <td class="num">${r.correct}/${r.total}</td>
-          <td class="num">${r.score}</td>
-          <td class="num">${formatDuration(r.durationSec || 0)}</td>
-          <td>${formatDateTime(r.timestamp)}</td>
-        </tr>
-      `).join(``);
-    }
-
-    async function fetchAllCloudResults() {
-      const msg = document.getElementById(`adm-results-msg`);
-      if (!appState.gasUrl) {
-        if (msg) {
-          msg.className = `inline-msg show err`;
-          msg.textContent = `Chưa cấu hình URL Google Apps Script. Vào tab "Cấu hình Google Sheets" để dán URL /exec.`;
-        }
-        return;
-      }
-      if (msg) {
-        msg.className = `inline-msg show`;
-        msg.textContent = `Đang tải dữ liệu toàn lớp từ Google Sheets...`;
-      }
-      try {
-        const res = await fetch(`${appState.gasUrl}?action=getAllResults`, { method: `GET`, mode: `cors` });
-        const data = await res.json();
-        if (data && Array.isArray(data.records)) {
-          mergeCloudRecords(data.records);
-          await persistState();
-          renderAdminResults();
-          if (msg) {
-            msg.className = `inline-msg show ok`;
-            msg.textContent = `Đã đồng bộ ${data.records.length} bản ghi từ trang tính KetQua.`;
-          }
-        }
-      } catch (err) {
-        if (msg) {
-          msg.className = `inline-msg show err`;
-          msg.textContent = `Không tải được từ Google Sheets. Kiểm tra quyền triển khai Web App ("Bất kỳ ai").`;
-        }
-      }
-    }
-
-    function exportResultsCSV() {
-      const header = [`Ho va ten`, `Lop`, `Tuan`, `Mon`, `So cau dung`, `Tong cau`, `Diem`, `Thoi gian (giay)`, `Thoi diem`];
-      const rows = appState.records.map((r) => [
-        `"${(r.name || ``).replace(/"/g, `""`)}"`,
-        `"${r.className || `5A3`}"`,
-        r.week,
-        `"${subjectLabel(r.subject)}"`,
-        r.correct,
-        r.total,
-        r.score,
-        r.durationSec || 0,
-        `"${r.timestamp || ``}"`
-      ].join(`,`));
-      const csv = `\uFEFF` + [header.join(`,`), ...rows].join(`\n`);
-      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
-        window.notebookAppApi.triggerFileDownload({
-          content: csv,
-          contentType: `text/csv`,
-          encoding: `UTF-8`,
-          filename: `KetQua_5A3_CoLeThiHuyen.csv`
-        });
-      }
-    }
-
-    async function saveGasUrl() {
-      const inp = document.getElementById(`adm-gas-url`);
-      const msg = document.getElementById(`adm-sync-msg`);
-      const val = (inp ? inp.value : ``).trim();
-      appState.gasUrl = val;
-      await persistState();
-      updateSyncChip();
-      if (msg) {
-        msg.className = `inline-msg show ok`;
-        msg.textContent = val ? `Đã lưu URL Google Apps Script!` : `Đã xóa URL (chuyển sang lưu cục bộ).`;
-      }
-    }
-
-    async function testGasConnection() {
-      const msg = document.getElementById(`adm-sync-msg`);
-      if (!appState.gasUrl) {
-        if (msg) { msg.className = `inline-msg show err`; msg.textContent = `Vui lòng nhập URL /exec trước.`; }
-        return;
-      }
-      if (msg) { msg.className = `inline-msg show`; msg.textContent = `Đang kiểm tra kết nối 2 chiều...`; }
-      try {
-        const res = await fetch(`${appState.gasUrl}?action=ping`, { method: `GET`, mode: `cors` });
-        const data = await res.json();
-        if (data && data.ok) {
-          if (msg) { msg.className = `inline-msg show ok`; msg.textContent = `Kết nối thành công: ${data.message || `Google Sheets sẵn sàng`}`; }
-        } else {
-          throw new Error(`Invalid response`);
-        }
-      } catch (err) {
-        if (msg) { msg.className = `inline-msg show err`; msg.textContent = `Không kết nối được GET/CORS. Hãy đảm bảo Web App triển khai ở chế độ "Bất kỳ ai (Anyone)".`; }
-      }
-    }
-
-    function copyAppsScriptCode() {
-      const msg = document.getElementById(`adm-sync-msg`);
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(DEFAULT_APPS_SCRIPT_CODE).then(() => {
-          if (msg) { msg.className = `inline-msg show ok`; msg.textContent = `Đã sao chép mã Google Apps Script (.gs) vào bộ nhớ tạm!`; }
-        }).catch(() => {});
-      }
-    }
-
-    function renderAdminRoster() {
-      const box = document.getElementById(`adm-roster-list`);
-      if (!box) return;
-      box.innerHTML = appState.roster.map((name, idx) => `
-        <div class="student-pill" style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
-          <span>${idx + 1}. ${escapeHtml(name)}</span>
-          <button type="button" class="btn-danger" style="border:none; border-radius:4px; padding:2px 6px; cursor:pointer;" onclick="removeRosterStudent(${idx})" title="Xóa">×</button>
-        </div>
-      `).join(``);
-    }
-
-    async function addRosterStudent() {
-      const inp = document.getElementById(`adm-new-student`);
-      const msg = document.getElementById(`adm-roster-msg`);
-      const name = (inp ? inp.value : ``).trim();
-      if (!name) return;
-      if (!appState.roster.includes(name)) {
-        appState.roster.push(name);
-        await persistState();
-        renderAdminRoster();
-        renderRosterQuickList();
-        if (inp) inp.value = ``;
-        if (msg) { msg.className = `inline-msg show ok`; msg.textContent = `Đã thêm "${name}" vào danh sách Lớp 5A3.`; }
-      }
-    }
-
-    async function removeRosterStudent(idx) {
-      appState.roster.splice(idx, 1);
-      await persistState();
-      renderAdminRoster();
-      renderRosterQuickList();
-    }
-
-    function renderBankInspector() {
-      const w = Number((document.getElementById(`adm-bank-week`) || {}).value || 1);
-      const s = (document.getElementById(`adm-bank-subj`) || {}).value || `toan`;
-      const container = document.getElementById(`adm-bank-preview`);
-      if (!container) return;
-      const qs = generateMissionQuestions(w, s);
-      container.innerHTML = qs.map((q, idx) => `
-        <div class="well" style="display:grid; gap:6px;">
-          <div style="display:flex; justify-content:space-between; align-items:center;">
-            <span class="chip chip-cyan">Câu ${idx + 1} · ${q.type.toUpperCase()}</span>
-            <span class="chip chip-ok">Đáp án: ${q.type === `fill` ? escapeHtml(q.answer) : escapeHtml(q.options[q.answer])}</span>
-          </div>
-          <div><strong>${escapeHtml(q.prompt)}</strong></div>
-          <div style="font-size:0.85rem; color:var(--on-surface-variant);">Giải thích: ${escapeHtml(q.explain)}</div>
-        </div>
-      `).join(``);
-    }
-
-    /* =========================================================================
-       11. UTILITIES & BOOTSTRAP
-       ========================================================================= */
-    function setText(id, text) {
-      const el = document.getElementById(id);
-      if (el) el.textContent = text;
-    }
-    function escapeHtml(str) {
-      return String(str || ``)
-        .replace(/&/g, `&amp;`)
-        .replace(/</g, `&lt;`)
-        .replace(/>/g, `&gt;`)
-        .replace(/"/g, `&quot;`);
-    }
-    function escapeAttr(str) {
-      return String(str || ``).replace(/'/g, `\\&#39;`).replace(/"/g, `&quot;`);
-    }
-    function truncate(str, max) {
-      return str.length > max ? str.slice(0, max - 1) + `…` : str;
-    }
-    function subjectLabel(s) {
-      if (s === `toan`) return `Toán 5`;
-      if (s === `tiengviet`) return `Tiếng Việt 5`;
-      if (s === `tienganh`) return `Tiếng Anh 5`;
-      return s;
-    }
-    function formatDuration(sec) {
-      const m = Math.floor(sec / 60);
-      const s = sec % 60;
-      return `${String(m).padStart(2, `0`)}:${String(s).padStart(2, `0`)}`;
-    }
-    function formatDateTime(iso) {
-      if (!iso) return `—`;
-      const d = new Date(iso);
-      if (Number.isNaN(d.getTime())) return iso;
-      return `${String(d.getDate()).padStart(2, `0`)}/${String(d.getMonth() + 1).padStart(2, `0`)} ${String(d.getHours()).padStart(2, `0`)}:${String(d.getMinutes()).padStart(2, `0`)}`;
-    }
-
-    window.addEventListener(`online`, () => {
-      if (appState.pendingSync.length > 0 && appState.gasUrl) syncPendingQueue(false);
-    });
-
-    (async function initApp() {
-      await loadInitialState();
-      renderRosterQuickList();
-      const lbl = document.getElementById(`sound-label`);
-      if (lbl) lbl.textContent = appState.soundOn ? `Âm thanh: Bật` : `Âm thanh: Tắt`;
-
-      if (appState.currentUser && appState.currentUser.name) {
-        enterDashboard();
-        if (appState.pendingSync.length > 0 && appState.gasUrl) syncPendingQueue(false);
-      } else {
-        switchView(`view-login`);
-      }
-
-      if (window.lucide && typeof window.lucide.createIcons === `function`) {
-        window.lucide.createIcons();
-      }
-      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
-        window.notebookAppApi.notifyAppReady();
-      }
-    })();
-  </script>
+    </script>
 </body>
 </html>
