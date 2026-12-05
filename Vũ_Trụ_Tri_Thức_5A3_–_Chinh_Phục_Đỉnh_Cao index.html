@@ -6,6 +6,10 @@
   <meta name="artifact-type" content="dashboard">
   <meta name="design-style" content="nocturne">
   <title>Vũ Trụ Tri Thức 5A3 – Chinh Phục Đỉnh Cao</title>
+  <meta name="description" content="Vũ trụ tri thức 5A3 – Mỗi ngày một bước tiến bộ. Hành trình học tập 35 tuần.">
+  <meta property="og:title" content="Vũ trụ tri thức 5A3">
+  <meta property="og:description" content="Mỗi ngày một bước tiến bộ · Tiểu học Nam An Phụ">
+  <link rel="icon" href="./public/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -15,32 +19,32 @@
       color-scheme: dark;
 
       /* Page and surfaces: Prussian midnight steps */
-      --background: #0a101d;
-      --surface-container-low: #0e1626;
-      --surface-container: #111b2e;
-      --surface-container-high: #17243c;
+      --background: #07141c;
+      --surface-container-low: #0c1c25;
+      --surface-container: #10232d;
+      --surface-container-high: #17313b;
 
       /* Text */
-      --on-surface: #f2ece1;
-      --on-surface-variant: #9ba8bf;
+      --on-surface: #f4efe4;
+      --on-surface-variant: #b5c4c4;
 
       /* Borders */
-      --outline: #384d73;
-      --outline-variant: #21304d;
+      --outline: #31515a;
+      --outline-variant: #203941;
 
       /* Accents */
-      --primary: #dfaa5b;
-      --on-primary: #0a101d;
-      --primary-container: #2b261c;
-      --on-primary-container: #f5dcb0;
-      --secondary: #687a99;
-      --tertiary: #7cc4e8;
+      --primary: #e8b84a;
+      --on-primary: #07141c;
+      --primary-container: #302a1b;
+      --on-primary-container: #f4efe4;
+      --secondary: #1f6f78;
+      --tertiary: #72c1c2;
       --error: #f27474;
       --on-error: #1a0606;
 
       /* Data series */
-      --data-1: #dfaa5b;
-      --data-2: #7cc4e8;
+      --data-1: #e8b84a;
+      --data-2: #1f6f78;
       --data-3: #52d19c;
       --data-4: #e07a5f;
       --data-context: #4a5d80;
@@ -58,9 +62,9 @@
       /* Style effects */
       --hairline: 1px solid var(--outline-variant);
       --hairline-strong: 1px solid var(--outline);
-      --panel-highlight: inset 0 1px 0 rgba(242, 236, 225, 0.05);
-      --brass-glow: radial-gradient(circle at 88% 12%, rgba(223, 170, 91, 0.1), transparent 48%);
-      --sky-glow: radial-gradient(circle at 12% 85%, rgba(124, 196, 232, 0.08), transparent 45%);
+      --panel-highlight: inset 0 1px 0 rgba(244, 239, 228, 0.05);
+      --brass-glow: radial-gradient(circle at 88% 12%, rgba(232, 184, 74, 0.1), transparent 48%);
+      --sky-glow: radial-gradient(circle at 12% 85%, rgba(31, 111, 120, 0.16), transparent 45%);
       --heading-tracking: -0.015em;
       --label-tracking: 0.04em;
       --sky-tint: color-mix(in srgb, var(--tertiary) 12%, transparent);
@@ -72,7 +76,7 @@
       /* Shared semantic & focus tokens */
       --positive: #52d19c;
       --warning: #e8b954;
-      --focus: #dfaa5b;
+      --focus: #e8b84a;
 
       /* Type scale (Dashboard) */
       --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.35rem);
@@ -928,9 +932,9 @@
       <div>
         <div class="brand-eyebrow">
           <span class="badge badge-sky" id="hdr-class-badge">Lớp 5A3</span>
-          <span id="hdr-teacher-label">GVCN: Cô Lê Thị Huyền</span>
+          <span id="hdr-teacher-label">Giáo viên chủ nhiệm lớp 5A3</span>
           <span>•</span>
-          <span id="hdr-school-label">Hệ sinh thái 35 tuần • 5.145 nhiệm vụ</span>
+          <span id="hdr-school-label">35 tuần · 5.145 lượt luyện tập được tạo theo chủ đề</span>
         </div>
         <h1 class="title-main">Vũ Trụ Tri Thức 5A3 – <em>Chinh Phục Đỉnh Cao</em></h1>
         <div class="deck-brass">Toán 5 &amp; Tiếng Việt 5 (Kết nối tri thức) · Tiếng Anh 5 (Global Success) · Năm học 2025–2026</div>
@@ -951,6 +955,8 @@
         </button>
       </div>
     </header>
+
+    <div class="wrap" role="note" style="margin:12px auto;padding:10px 14px;border:1px solid var(--outline);border-radius:10px;color:var(--on-surface-variant);font-size:.82rem;">Bản khôi phục thử nghiệm: danh sách dùng mã minh họa, tiến độ lưu trên thiết bị này. Quản trị và đồng bộ trực tuyến đang tắt; không nhập thông tin riêng tư.</div>
 
     <!-- Inline System Feedback Banner -->
     <div id="system-banner" class="inline-status-banner hidden" role="status" aria-live="polite">
@@ -1025,7 +1031,7 @@
               </svg>
               <div>
                 <span class="coord-label">TRẠM CHỈ HUY CHỦ NHIỆM</span>
-                <h3 class="section-title" style="font-size:1.35rem;" id="welcome-teacher-card">Cô Lê Thị Huyền</h3>
+                <h3 class="section-title" style="font-size:1.35rem;" id="welcome-teacher-card">Giáo viên lớp 5A3</h3>
                 <p class="section-sub" style="margin-top:4px;">Mỗi ngày 21 nhiệm vụ (7 Toán · 7 Tiếng Việt · 7 Tiếng Anh) bám sát phân phối chương trình 35 tuần.</p>
               </div>
             </div>
@@ -1234,7 +1240,7 @@
             </div>
             <div>
               <div class="field-label">Giáo viên chủ nhiệm</div>
-              <div id="cert-teacher-val" style="font-weight:600;margin-top:4px;">Cô Lê Thị Huyền</div>
+              <div id="cert-teacher-val" style="font-weight:600;margin-top:4px;">Giáo viên lớp 5A3</div>
             </div>
           </div>
         </div>
@@ -1255,8 +1261,8 @@
 
         <div id="admin-pin-gate" class="observation-well flex-row-end" style="margin-bottom:var(--space-lg);">
           <div class="field-group" style="flex:1 1 240px;">
-            <label class="field-label" for="admin-pin-input">Mã xác thực giáo viên (Mặc định: 5A3)</label>
-            <input type="password" id="admin-pin-input" class="input-control" placeholder="Nhập mã 5A3 để mở khóa chỉnh sửa">
+            <label class="field-label" for="admin-pin-input">Quản trị giáo viên (tạm khóa trong bản xem thử)</label>
+            <input type="password" id="admin-pin-input" class="input-control" placeholder="Chức năng quản trị chưa được bật">
           </div>
           <button type="button" class="btn btn-primary" onclick="unlockAdminPanel()">Mở khóa chỉnh sửa</button>
         </div>
@@ -1341,17 +1347,7 @@
     // =========================================================================
     // 1. DEFAULT ROSTER (31 STUDENTS OF 5A3) & APP STATE
     // =========================================================================
-    const DEFAULT_STUDENTS = [
-      `Dương Tuấn Anh`, `Nguyễn Tuấn Anh`, `Mạc Minh Chiến`, `Bùi Văn Chung`,
-      `Nguyễn Nam Cường`, `Mạc Thị Thùy Dung`, `Nguyễn Anh Duy`, `Nguyễn Văn Tiến Đại`,
-      `Hoàng Xuân Phát Đạt`, `Lê Nguyễn Hải Đăng`, `Trần Minh Đức`, `Bùi Đức Giang`,
-      `Nguyễn Thanh Hằng`, `Nguyễn Đại Hiếu`, `Phạm Minh Hiếu`, `Trần Minh Hiếu`,
-      `Nguyễn Thị Hoa`, `Bùi Văn Đức Hoàng`, `Nguyễn Mạnh Hùng`, `Phạm Hữu Đăng Khoa`,
-      `Nguyễn Thị Ánh Mai`, `Nguyễn Thảo Nguyên`, `Nguyễn Đình Phúc`, `Trương Duy Phúc`,
-      `Nguyễn Nhật Quang`, `Nguyễn Thị Anh Thơ`, `Nguyễn Thị Thu Thủy`, `Nguyễn Thị Ngọc Trinh`,
-      `Phạm Hữu Tuấn`, `Trần Hải Xuân`, `Lê Hồng Phúc`
-    ];
-
+    const DEFAULT_STUDENTS = Array.from({ length: 31 }, (_, idx) => `Học sinh ${String(idx + 1).padStart(2, `0`)}`);
     const DAY_FOCUSES = [
       `Khám phá & củng cố kiến thức trọng tâm`,
       `Luyện tập kỹ năng chuẩn xác`,
@@ -2233,9 +2229,9 @@
     // =========================================================================
     let appState = {
       config: {
-        teacherName: `Cô Lê Thị Huyền`,
+        teacherName: `Giáo viên lớp 5A3`,
         className: `Lớp 5A3`,
-        schoolName: `Hệ sinh thái 35 tuần • 5.145 nhiệm vụ`,
+        schoolName: `35 tuần · 5.145 lượt luyện tập được tạo theo chủ đề`,
         sheetsUrl: ``
       },
       students: [],
@@ -2280,18 +2276,33 @@
         if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
           const saved = await window.notebookAppApi.getAppState();
           if (saved && typeof saved === `object`) {
-            if (saved.config) appState.config = Object.assign(appState.config, saved.config);
-            if (Array.isArray(saved.students) && saved.students.length > 0) appState.students = saved.students;
-            if (saved.progress) appState.progress = saved.progress;
+            if (saved.progress && typeof saved.progress === `object`) appState.progress = saved.progress;
             if (saved.activeStudentId) appState.activeStudentId = saved.activeStudentId;
             if (saved.ui) appState.ui = Object.assign(appState.ui, saved.ui);
           }
+        } else {
+          const raw = localStorage.getItem(`vttt5a3-app-state-v1`);
+          if (raw) {
+            const saved = JSON.parse(raw);
+            if (saved && typeof saved === `object`) {
+              if (saved.progress && typeof saved.progress === `object`) appState.progress = saved.progress;
+              if (saved.activeStudentId) appState.activeStudentId = saved.activeStudentId;
+              if (saved.ui && typeof saved.ui === `object`) {
+                appState.ui = Object.assign(appState.ui, saved.ui);
+                if (![ `auth`, `map`, `mission`, `hall`, `admin` ].includes(appState.ui.view)) appState.ui.view = `auth`;
+                if (!Number.isInteger(Number(appState.ui.week)) || Number(appState.ui.week) < 1 || Number(appState.ui.week) > 35) appState.ui.week = 1;
+                if (!Number.isInteger(Number(appState.ui.day)) || Number(appState.ui.day) < 1 || Number(appState.ui.day) > 7) appState.ui.day = 1;
+              }
+            }
+          }
         }
       } catch (err) {
-        // Continue safely with default state
+        showSystemBanner(`Không đọc được tiến độ đã lưu trên thiết bị; ứng dụng sẽ bắt đầu với dữ liệu mới.`);
       }
-      if (!appState.students || appState.students.length === 0) {
-        appState.students = createInitialStudents();
+      // The public build always uses anonymous roster labels.
+      appState.students = createInitialStudents();
+      if (appState.activeStudentId && !appState.students.some(stu => stu.id === appState.activeStudentId)) {
+        appState.activeStudentId = null;
       }
     }
 
@@ -2299,9 +2310,15 @@
       try {
         if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
           await window.notebookAppApi.setAppState(appState);
+        } else {
+          localStorage.setItem(`vttt5a3-app-state-v1`, JSON.stringify({
+            progress: appState.progress,
+            activeStudentId: appState.activeStudentId,
+            ui: appState.ui
+          }));
         }
       } catch (err) {
-        // Ignore transient persistence failures gracefully
+        showSystemBanner(`Không thể lưu tiến độ trên thiết bị này. Hãy kiểm tra quyền lưu trữ của trình duyệt.`);
       }
     }
 
@@ -3038,17 +3055,10 @@
     }
 
     function unlockAdminPanel() {
-      const input = document.getElementById(`admin-pin-input`);
+      adminUnlocked = false;
+      showSystemBanner(`Quản trị giáo viên đang tạm khóa. Cần hệ thống đăng nhập phía máy chủ trước khi bật trên website công khai.`);
       const log = document.getElementById(`admin-sync-log`);
-      if (!input) return;
-      if (input.value.trim().toUpperCase() === `5A3`) {
-        adminUnlocked = true;
-        renderAdminView();
-        showSystemBanner(`Đã mở khóa Bảng Quản Trị Giáo Viên.`);
-      } else {
-        showSystemBanner(`Mã xác thực chưa đúng. Gợi ý mặc định: 5A3`);
-        if (log) log.textContent = `Mã xác thực chưa chính xác.`;
-      }
+      if (log) log.textContent = `Chức năng quản trị chưa được bật trong bản khôi phục công khai.`;
     }
 
     function saveAdminConfig() {
