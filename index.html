@@ -1,390 +1,208 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="vi">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>VŨ TRỤ TRI THỨC 5A3 – TRƯỜNG TIỂU HỌC NAM AN PHỤ</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="[suspicious link removed]" rel="stylesheet">
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700;800;900&display=swap');
-        body { font-family: 'Lexend', sans-serif; background: linear-gradient(135deg, #0b132b 0%, #1c2541 40%, #3a506b 100%); color: #ffffff; min-height: 100vh; }
-        .glass-card { background: rgba(255, 255, 255, 0.08); backdrop-filter: blur(16px); border: 1.5px solid rgba(255, 255, 255, 0.18); box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4); }
-        .badge-bronze { background: linear-gradient(135deg, #d97706, #78350f); border: 2px solid #fbbf24; }
-        .badge-silver { background: linear-gradient(135deg, #94a3b8, #334155); border: 2px solid #cbd5e1; }
-        .badge-gold { background: linear-gradient(135deg, #f59e0b, #b45309); border: 2px solid #fef08a; box-shadow: 0 0 20px rgba(245, 158, 11, 0.6); }
-        .badge-diamond { background: linear-gradient(135deg, #06b6d4, #3b82f6, #ec4899); border: 2px solid #a5f3fc; animation: pulseGlow 2s infinite; }
-        @keyframes pulseGlow { 0%, 100% { box-shadow: 0 0 15px #06b6d4; } 50% { box-shadow: 0 0 30px #ec4899; } }
-        .planet-node { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
-        .planet-node:hover { transform: scale(1.1) translateY(-4px); }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07141c">
+  <meta name="description" content="Vũ trụ tri thức 5A3 – Mỗi ngày một bước tiến bộ. Không gian ôn tập dành cho học sinh lớp 5A3.">
+  <meta property="og:title" content="Vũ trụ tri thức 5A3">
+  <meta property="og:description" content="Mỗi ngày một bước tiến bộ · Tiểu học Nam An Phụ">
+  <meta property="og:type" content="website">
+  <title>Vũ trụ tri thức 5A3 · Mỗi ngày một bước tiến bộ</title>
+  <link rel="icon" href="./public/favicon.svg" type="image/svg+xml">
+  <style>
+    :root{color-scheme:dark;--navy:#07141c;--gold:#e8b84a;--paper:#f4efe4;--teal:#1f6f78;--muted:#a8bac0;--panel:#10232d;--line:#29434d;--good:#76c9a3}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#173b45 0,transparent 35%),var(--navy);color:var(--paper);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
+    button,select{font:inherit}button{cursor:pointer}.wrap{width:min(1100px,calc(100% - 32px));margin:auto}
+    header{padding:34px 0 24px;text-align:center}.eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--gold);font-size:.78rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+    h1{font-size:clamp(2rem,5vw,3.5rem);line-height:1.08;margin:12px 0;color:var(--paper);letter-spacing:-.04em}.tagline{color:#c6d4d5;margin:0}.school{color:var(--muted);font-size:.88rem;margin-top:8px}
+    .panel{background:linear-gradient(145deg,rgba(20,48,59,.96),rgba(12,31,40,.96));border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 18px 45px #0003}
+    .topgrid{display:grid;grid-template-columns:1.35fr 1fr;gap:16px;margin:14px auto 18px}.student-row{display:flex;gap:14px;align-items:center}.rocket{width:54px;height:54px;border-radius:16px;background:#1f6f7833;display:grid;place-items:center;font-size:1.8rem;flex:none}
+    label{display:block;color:#c3d0d0;font-size:.84rem;font-weight:700;margin-bottom:7px}select{width:100%;max-width:340px;background:#07141c;color:var(--paper);border:1px solid #54717a;border-radius:12px;padding:11px 12px}
+    .note{font-size:.8rem;color:var(--muted);margin:9px 0 0}.rank{display:flex;align-items:center;gap:12px;height:100%}.rank-icon{font-size:2.2rem}.rank strong{display:block;color:var(--gold);font-size:1.1rem}
+    .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px auto}.stat{background:#10232d;border:1px solid var(--line);border-radius:16px;padding:16px;text-align:center}.stat span{display:block;color:var(--muted);font-size:.8rem}.stat strong{display:block;font-size:1.65rem;color:var(--gold);margin-top:4px}
+    .section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:8px 0 16px}.section-head h2{font-size:1.25rem;margin:0}.legend{font-size:.78rem;color:var(--muted)}
+    .planet-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px}.planet{min-height:88px;border:1px solid #36525b;border-radius:15px;background:#0a1b24;color:var(--paper);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;transition:.18s}.planet:hover:not(:disabled){transform:translateY(-3px);border-color:var(--gold)}.planet:disabled{opacity:.62;cursor:not-allowed}.planet .symbol{font-size:1.35rem}.planet small{color:var(--muted)}.planet.done{border-color:var(--good);background:#15372f}.planet.available{border-color:var(--gold)}
+    .subjects{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.chip{border:1px solid #45616a;border-radius:999px;padding:6px 11px;color:#d7e2df;font-size:.8rem}
+    .privacy{margin:16px auto 30px;color:var(--muted);font-size:.82rem}.privacy strong{color:var(--gold)}footer{text-align:center;padding:10px 0 28px;color:#82999f;font-size:.8rem}
+    .modal{position:fixed;inset:0;background:#02090ddc;display:grid;place-items:center;padding:16px;z-index:10}.modal[hidden]{display:none}.dialog{width:min(620px,100%);max-height:90vh;overflow:auto;background:#10232d;border:1px solid #52727a;border-radius:22px;padding:22px;box-shadow:0 20px 70px #0009}.dialog-head{display:flex;justify-content:space-between;gap:12px;align-items:center}.dialog h2{font-size:1.2rem;margin:0}.close{background:transparent;color:var(--paper);border:1px solid #54717a;border-radius:10px;padding:6px 10px}.question{font-size:1.08rem;font-weight:750;margin:20px 0 14px}.answers{display:grid;gap:9px}.answer{padding:12px 14px;text-align:left;background:#0a1b24;color:var(--paper);border:1px solid #3b5862;border-radius:12px}.answer:hover:not(:disabled){border-color:var(--gold)}.answer.correct{background:#174334;border-color:var(--good)}.answer.wrong{background:#4a2929;border-color:#e58b8b}.feedback{margin-top:14px;padding:12px;border-radius:12px;background:#17343d;color:#d9e8e5}.primary{margin-top:18px;background:var(--gold);color:#17232a;border:0;border-radius:12px;padding:11px 18px;font-weight:850}.primary:disabled{opacity:.45;cursor:not-allowed}.status{color:var(--muted);font-size:.85rem}
+    @media(max-width:760px){.topgrid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.planet-grid{grid-template-columns:repeat(5,minmax(0,1fr))}.panel{padding:17px}.section-head{align-items:flex-start;flex-direction:column}}
+    @media(max-width:420px){.planet-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.planet{min-height:76px}.wrap{width:min(100% - 22px,1100px)}}
+  </style>
 </head>
-<body class="p-3 md:p-8">
+<body>
+  <header class="wrap">
+    <div class="eyebrow"><span>✦</span> Không gian học tập lớp 5A3</div>
+    <h1>Vũ trụ tri thức 5A3</h1>
+    <p class="tagline">Mỗi ngày một bước tiến bộ.</p>
+    <p class="school">Tiểu học Nam An Phụ · Học tập, khám phá và trưởng thành</p>
+  </header>
 
-    <!-- HEADER VŨ TRỤ TƯƠI SÁNG - TIỂU HỌC NAM AN PHỤ -->
-    <header class="max-w-6xl mx-auto mb-6 text-center">
-        <div class="inline-flex items-center gap-2 bg-gradient-to-r from-amber-400 to-yellow-500 text-slate-950 px-4 py-1.5 rounded-full font-black text-xs md:text-sm shadow-lg mb-2">
-            🚀 TRƯỜNG TIỂU HỌC NAM AN PHỤ · LỚP 5A3
+  <main class="wrap">
+    <section class="topgrid" aria-label="Thông tin học tập">
+      <div class="panel">
+        <div class="student-row">
+          <div class="rocket" aria-hidden="true">🚀</div>
+          <div style="flex:1">
+            <label for="studentCode">Chọn mã học sinh</label>
+            <select id="studentCode">
+              <option value="">-- Chọn mã của em --</option>
+            </select>
+            <p class="note">Dùng mã HS01–HS31 do giáo viên cấp. Không hiển thị họ tên trên website công khai.</p>
+          </div>
         </div>
-        <h1 class="text-3xl md:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-yellow-300 via-pink-400 to-cyan-300 tracking-tight drop-shadow-md">
-            VŨ TRỤ TRI THỨC 5A3
-        </h1>
-        <p class="text-slate-300 text-xs md:text-sm mt-1 font-medium">GVCN: CÔ LÊ THỊ HUYỀN · HỆ THỐNG ÔN TẬP TƯƠNG TÁC 35 TUẦN HỌC</p>
-    </header>
+      </div>
+      <div class="panel rank">
+        <div class="rank-icon" id="rankIcon" aria-hidden="true">🌟</div>
+        <div><span class="status">HÀNH TRÌNH CỦA EM</span><strong id="rankTitle">Phi hành gia tập sự</strong><span class="status" id="rankHint">Chọn mã học sinh để xem tiến độ.</span></div>
+      </div>
+    </section>
 
-    <!-- THÔNG TIN PHI HÀNH GIA & VINH DANH 4 CẤP BẬC -->
-    <div class="max-w-6xl mx-auto space-y-6">
-        <div class="glass-card rounded-3xl p-5 md:p-7 relative overflow-hidden">
-            <div class="flex flex-col md:flex-row items-center justify-between gap-5">
-                <div class="flex items-center gap-4 w-full md:w-auto">
-                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-tr from-cyan-400 to-indigo-600 flex items-center justify-center text-3xl shadow-lg ring-4 ring-white/10">
-                        👨‍🚀
-                    </div>
-                    <div class="flex-1">
-                        <div class="text-xs text-cyan-300 font-bold uppercase tracking-wider">Phi Hành Gia Lớp 5A3</div>
-                        <select id="studentSelect" onchange="onSelectStudent(this.value)" class="w-full md:w-auto bg-slate-900/90 text-yellow-300 font-extrabold text-base md:text-xl rounded-xl px-3.5 py-2 border-2 border-amber-400/60 focus:outline-none focus:ring-2 focus:ring-amber-300">
-                            <option value="">-- Chọn Họ và Tên Học Sinh --</option>
-                        </select>
-                    </div>
-                </div>
+    <section class="stats" aria-label="Thống kê tiến độ">
+      <div class="stat"><span>Sao tích lũy</span><strong id="stars">0 ⭐</strong></div>
+      <div class="stat"><span>Tuần đã hoàn thành</span><strong id="completed">0 / 35</strong></div>
+      <div class="stat"><span>Điểm trung bình</span><strong id="average">—</strong></div>
+      <div class="stat"><span>Bài đã làm</span><strong id="attempts">0</strong></div>
+    </section>
 
-                <!-- CẤP BẬC VINH DANH -->
-                <div id="rankBadge" class="w-full md:w-auto flex items-center justify-center gap-3 px-6 py-3.5 rounded-2xl font-black text-sm shadow-2xl transition-all duration-500 badge-bronze">
-                    <span id="rankIcon" class="text-3xl">🥉</span>
-                    <div>
-                        <div class="text-[10px] uppercase opacity-80 tracking-widest">Danh Hiệu Vinh Danh</div>
-                        <div id="rankTitle" class="text-base font-extrabold">Phi Hành Gia Tập Sự</div>
-                    </div>
-                </div>
-            </div>
-        </div>
+    <section class="panel">
+      <div class="section-head"><h2>🪐 Hành trình 35 tuần khám phá</h2><span class="legend">Tuần sáng màu vàng: có bài mẫu · Xanh: đã hoàn thành</span></div>
+      <div class="planet-grid" id="planetGrid" aria-label="Danh sách 35 tuần"></div>
+      <div class="subjects" aria-label="Các môn học"><span class="chip">Toán</span><span class="chip">Tiếng Việt</span><span class="chip">Tiếng Anh</span><span class="chip">Khoa học · đang phát triển</span></div>
+    </section>
 
-        <!-- THỐNG KÊ KẾT QUẢ -->
-        <div class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
-            <div class="glass-card rounded-2xl p-4 text-center">
-                <div class="text-xs text-slate-300 font-semibold">Tổng Sao Tích Lũy</div>
-                <div id="totalStars" class="text-2xl md:text-3xl font-black text-amber-400 mt-1">0 ⭐</div>
-            </div>
-            <div class="glass-card rounded-2xl p-4 text-center">
-                <div class="text-xs text-slate-300 font-semibold">Bài Đã Hoàn Thành</div>
-                <div id="completedWeeks" class="text-2xl md:text-3xl font-black text-emerald-400 mt-1">0 / 35</div>
-            </div>
-            <div class="glass-card rounded-2xl p-4 text-center">
-                <div class="text-xs text-slate-300 font-semibold">Điểm Trung Bình</div>
-                <div id="avgScore" class="text-2xl md:text-3xl font-black text-cyan-400 mt-1">0.0</div>
-            </div>
-            <div class="glass-card rounded-2xl p-4 text-center">
-                <div class="text-xs text-slate-300 font-semibold">Cấp Độ Vinh Danh</div>
-                <div id="rankLevel" class="text-2xl md:text-3xl font-black text-purple-300 mt-1">Cấp 1</div>
-            </div>
-        </div>
+    <p class="privacy"><strong>Lưu ý về dữ liệu:</strong> Bản khôi phục này lưu tiến độ trên trình duyệt và thiết bị em đang dùng. Dữ liệu chưa đồng bộ giữa các thiết bị và chưa có tài khoản giáo viên bảo mật. Không nhập thông tin riêng tư hoặc mật khẩu vào đây.</p>
+  </main>
+  <footer class="wrap">Vũ trụ tri thức 5A3 · Mỗi ngày một bước tiến bộ</footer>
 
-        <!-- BẢN ĐỒ 35 HÀNH TINH TUẦN HỌC -->
-        <div class="glass-card rounded-3xl p-6">
-            <div class="flex items-center justify-between mb-6">
-                <h2 class="text-xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-yellow-300 to-amber-400 flex items-center gap-2">
-                    <i class="fa-solid fa-map"></i> HÀNH TRÌNH 35 TUẦN KHÁM PHÁ VŨ TRỤ
-                </h2>
-                <button onclick="openAdminModal()" class="px-3.5 py-1.5 bg-slate-800 hover:bg-slate-700 text-xs text-amber-300 border border-amber-400/40 rounded-xl font-bold transition">
-                    <i class="fa-solid fa-user-shield"></i> Quản Trị GV
-                </button>
-            </div>
-            <div id="planetGrid" class="grid grid-cols-5 md:grid-cols-7 gap-3"></div>
-        </div>
-    </div>
+  <div class="modal" id="quizModal" hidden>
+    <section class="dialog" role="dialog" aria-modal="true" aria-labelledby="quizTitle">
+      <div class="dialog-head"><h2 id="quizTitle">Bài khám phá</h2><button class="close" id="closeQuiz" type="button">Đóng ✕</button></div>
+      <p class="status" id="quizProgress"></p>
+      <div class="question" id="questionText"></div>
+      <div class="answers" id="answers"></div>
+      <div class="feedback" id="feedback" hidden aria-live="polite"></div>
+      <button class="primary" id="nextQuestion" type="button" disabled>Tiếp tục</button>
+    </section>
+  </div>
 
-    <!-- MODAL LÀM BÀI TẬP -->
-    <div id="quizModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-md hidden flex items-center justify-center p-4 z-50">
-        <div class="glass-card rounded-3xl max-w-2xl w-full p-6 relative border-2 border-cyan-400/40 shadow-2xl">
-            <button onclick="closeQuizModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white text-xl">
-                <i class="fa-solid fa-xmark"></i>
-            </button>
-            <div id="quizHeader" class="text-amber-300 font-extrabold text-lg mb-4"></div>
-            <div id="questionBox" class="space-y-4">
-                <div id="qText" class="text-base font-bold text-white leading-relaxed"></div>
-                <div id="optionsList" class="space-y-2.5"></div>
-            </div>
-            <div id="explanationBox" class="hidden mt-4 p-3.5 bg-slate-950/80 rounded-xl border border-cyan-400/30 text-xs text-cyan-200"></div>
-            <div class="mt-6 flex justify-end gap-3">
-                <button id="nextBtn" onclick="nextQuestion()" class="hidden px-5 py-2.5 bg-gradient-to-r from-emerald-400 to-teal-500 text-slate-950 font-black rounded-xl text-sm shadow-lg">
-                    Câu Tiếp Theo ➔
-                </button>
-                <button id="submitBtn" onclick="submitQuiz()" class="hidden px-6 py-2.5 bg-gradient-to-r from-amber-400 to-yellow-500 text-slate-950 font-black rounded-xl text-sm shadow-lg">
-                    <i class="fa-solid fa-paper-plane"></i> NỘP BÀI KHÁM PHÁ
-                </button>
-            </div>
-        </div>
-    </div>
+  <div class="modal" id="infoModal" hidden>
+    <section class="dialog" role="dialog" aria-modal="true" aria-labelledby="infoTitle">
+      <div class="dialog-head"><h2 id="infoTitle">Nội dung đang được chuẩn bị</h2><button class="close" id="closeInfo" type="button">Đóng ✕</button></div>
+      <p id="infoText">Bài học của tuần này chưa được đưa vào phiên bản khôi phục. Giáo viên sẽ bổ sung nội dung theo phân phối chương trình đã duyệt.</p>
+    </section>
+  </div>
 
-    <!-- MODAL QUẢN TRỊ GIÁO VIÊN -->
-    <div id="adminModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-md hidden flex items-center justify-center p-4 z-50">
-        <div class="glass-card rounded-3xl max-w-md w-full p-6 relative border border-purple-400/40">
-            <button onclick="closeAdminModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white text-xl">
-                <i class="fa-solid fa-xmark"></i>
-            </button>
-            <h3 class="text-lg font-black text-purple-300 mb-4 flex items-center gap-2">
-                <i class="fa-solid fa-lock"></i> ĐĂNG NHẬP QUẢN TRỊ GIÁO VIÊN
-            </h3>
-            <input type="password" id="adminPass" placeholder="Nhập mật khẩu (5A3GV)" class="w-full bg-slate-900 text-white px-4 py-2.5 rounded-xl border border-slate-700 mb-4 focus:outline-none focus:border-purple-400">
-            <button onclick="loginAdmin()" class="w-full py-2.5 bg-purple-600 hover:bg-purple-500 text-white font-bold rounded-xl text-sm transition shadow-lg">
-                Đăng Nhập Quản Trị
-            </button>
-        </div>
-    </div>
+  <script>
+    "use strict";
+    const STORAGE_PREFIX = "vttt5a3-progress-v2-";
+    const studentSelect = document.getElementById("studentCode");
+    const planetGrid = document.getElementById("planetGrid");
+    const quizModal = document.getElementById("quizModal");
+    const infoModal = document.getElementById("infoModal");
+    const quiz = [
+      {subject:"Toán · Ôn tập số tự nhiên",question:"Số 520 840 được đọc là:",options:["Năm trăm hai mươi nghìn tám trăm bốn mươi","Năm hai không tám bốn không","Năm trăm hai mươi triệu tám trăm bốn mươi","Năm trăm hai mươi nghìn tám trăm bốn"],answer:0,explanation:"Đọc lần lượt từng lớp từ trái sang phải: 520 nghìn và 840."},
+      {subject:"Tiếng Việt · Thế giới tuổi thơ",question:"Khi đọc một văn bản miêu tả âm thanh thiên nhiên, điều gì giúp em cảm nhận rõ hơn?",options:["Chú ý từ ngữ gợi tả âm thanh và cảm xúc","Chỉ đếm số câu trong bài","Bỏ qua các chi tiết miêu tả","Chỉ đọc câu cuối"],answer:0,explanation:"Từ ngữ gợi tả âm thanh và cảm xúc giúp người đọc hình dung cảnh vật."},
+      {subject:"Tiếng Anh · Starter",question:"Choose the correct word: “Nice to ___ you again!”",options:["meet","look","listen","read"],answer:0,explanation:"“Nice to meet you again!” là lời chào khi gặp lại."}
+    ];
+    let activeStudent = "";
+    let activeWeek = 1;
+    let questionIndex = 0;
+    let correctCount = 0;
+    let answered = false;
 
-    <script>
-        // URL KẾT NỐI APPS SCRIPT ĐỒNG BỘ MULTI-DEVICE VĨNH VIỄN
-        const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxuDSvGvgV0SiKhJ16WHslxLbkbVSvvbrPieSUTyAfWdtbwVtw-tdWvO79_qBVoG_nGIg/exec";
+    for(let i=1;i<=31;i++){
+      const option=document.createElement("option");
+      option.value="HS"+String(i).padStart(2,"0");
+      option.textContent="Học sinh "+String(i).padStart(2,"0");
+      studentSelect.appendChild(option);
+    }
 
-        // DANH SÁCH CHUẨN 31 HỌC SINH LỚP 5A3 (TRƯỜNG TIỂU HỌC NAM AN PHỤ)
-        const studentList = [
-            "Dương Tuấn Anh", "Nguyễn Tuấn Anh", "Mạc Minh Chiến", "Bùi Văn Chung", "Nguyễn Nam Cường",
-            "Mạc Thị Thùy Dung", "Nguyễn Anh Duy", "Nguyễn Văn Tiến Đại", "Hoàng Xuân Phát Đạt", "Lê Nguyễn Hải Đăng",
-            "Trần Minh Đức", "Bùi Đức Giang", "Nguyễn Thanh Hằng", "Nguyễn Đại Hiếu", "Phạm Minh Hiếu",
-            "Trần Minh Hiếu", "Nguyễn Thị Hoa", "Bùi Văn Đức Hoàng", "Nguyễn Mạnh Hùng", "Phạm Hữu Đăng Khoa",
-            "Nguyễn Thị Ánh Mai", "Nguyễn Thảo Nguyên", "Nguyễn Đình Phúc", "Trương Duy Phúc", "Nguyễn Nhật Quang",
-            "Nguyễn Thị Anh Thơ", "Nguyễn Thị Thu Thủy", "Nguyễn Thị Ngọc Trinh", "Phạm Hữu Tuấn", "Trần Hải Xuân", "Lê Hồng Phúc"
-        ];
-
-        let currentStudent = "";
-        let currentWeek = 1;
-        let currentQIndex = 0;
-        let quizScore = 0;
-        let quizData = [];
-        let completedSet = new Set();
-
-        window.onload = function() {
-            renderStudentDropdown();
-            renderPlanetGrid();
-
-            const savedName = localStorage.getItem("currentStudent_5A3");
-            if (savedName && studentList.includes(savedName)) {
-                document.getElementById("studentSelect").value = savedName;
-                onSelectStudent(savedName);
-            }
-        };
-
-        function renderStudentDropdown() {
-            const select = document.getElementById("studentSelect");
-            studentList.forEach(name => {
-                let opt = document.createElement("option");
-                opt.value = name;
-                opt.textContent = name;
-                select.appendChild(opt);
-            });
-        }
-
-        function renderPlanetGrid() {
-            const grid = document.getElementById("planetGrid");
-            grid.innerHTML = "";
-            for (let i = 1; i <= 35; i++) {
-                let isDone = completedSet.has(i);
-                let btn = document.createElement("button");
-                btn.className = `planet-node aspect-square rounded-2xl flex flex-col items-center justify-center p-2 border font-extrabold text-xs shadow-lg ${
-                    isDone 
-                    ? 'bg-gradient-to-tr from-emerald-500 to-teal-400 border-emerald-300 text-slate-950' 
-                    : 'bg-slate-900/80 border-slate-700/80 text-slate-300 hover:border-amber-400'
-                }`;
-                btn.onclick = () => openQuizModal(i);
-                btn.innerHTML = `<span class="text-base md:text-lg mb-0.5">${isDone ? '🪐' : '🌍'}</span><span>T.${i}</span>`;
-                grid.appendChild(btn);
-            }
-        }
-
-        function onSelectStudent(name) {
-            if (!name) return;
-            currentStudent = name;
-            localStorage.setItem("currentStudent_5A3", name);
-            
-            // TỰ ĐỘNG KÉO KẾT QUẢ TỪ GOOGLE SHEETS VỀ MỌI THIẾT BỊ MỚI
-            fetch(SCRIPT_URL + "?action=getStudentResults&name=" + encodeURIComponent(name))
-                .then(res => res.json())
-                .then(data => {
-                    if (data.ok && data.records) {
-                        updateStudentStats(data.records);
-                    }
-                })
-                .catch(err => console.log("Kết nối lấy điểm cũ:", err));
-        }
-
-        function updateStudentStats(records) {
-            completedSet.clear();
-            let totalScore = 0;
-
-            records.forEach(r => {
-                totalScore += Number(r.score || 0);
-                if (r.week) completedSet.add(Number(r.week));
-            });
-
-            let count = completedSet.size;
-            let avg = records.length > 0 ? (totalScore / records.length).toFixed(1) : "0.0";
-
-            document.getElementById("totalStars").textContent = (count * 3) + " ⭐";
-            document.getElementById("completedWeeks").textContent = count + " / 35";
-            document.getElementById("avgScore").textContent = avg;
-
-            renderPlanetGrid();
-            updateRankBadge(totalScore);
-        }
-
-        function updateRankBadge(score) {
-            const badge = document.getElementById("rankBadge");
-            const icon = document.getElementById("rankIcon");
-            const title = document.getElementById("rankTitle");
-            const level = document.getElementById("rankLevel");
-
-            badge.className = "w-full md:w-auto flex items-center justify-center gap-3 px-6 py-3.5 rounded-2xl font-black text-sm shadow-2xl transition-all duration-500 ";
-
-            if (score >= 300) {
-                badge.classList.add("badge-diamond");
-                icon.textContent = "💎";
-                title.textContent = "Đại Sứ Vũ Trụ 5A3";
-                level.textContent = "Cấp 4";
-            } else if (score >= 150) {
-                badge.classList.add("badge-gold");
-                icon.textContent = "🥇";
-                title.textContent = "Phi Hành Gia Xuất Sắc";
-                level.textContent = "Cấp 3";
-            } else if (score >= 50) {
-                badge.classList.add("badge-silver");
-                icon.textContent = "🥈";
-                title.textContent = "Phi Hành Gia Tiên Phong";
-                level.textContent = "Cấp 2";
-            } else {
-                badge.classList.add("badge-bronze");
-                icon.textContent = "🥉";
-                title.textContent = "Phi Hành Gia Tập Sự";
-                level.textContent = "Cấp 1";
-            }
-        }
-
-        function openQuizModal(weekNum) {
-            if (!currentStudent) {
-                alert("Vui lòng chọn Họ và Tên Học Sinh trước khi bắt đầu làm bài nhé!");
-                return;
-            }
-            currentWeek = weekNum;
-            currentQIndex = 0;
-            quizScore = 0;
-
-            // Bám sát KHDH Tuần 1: Ôn tập số tự nhiên (Toán), Thế giới tuổi thơ (Tiếng Việt), Starter (Tiếng Anh)
-            quizData = [
-                {
-                    sub: "Toán (Ôn tập Số tự nhiên)",
-                    q: "Số 520 840 được đọc là:",
-                    opts: ["Năm trăm hai mươi nghìn tám trăm bốn mươi", "Năm hai không tám bốn không", "Năm trăm hai mươi triệu tám trăm bốn mươi", "Năm trăm hai mươi nghìn tám trăm bốn"],
-                    ans: 0,
-                    exp: "Đọc lần lượt từng lớp từ trái sang phải: Lớp nghìn là 520 (năm trăm hai mươi nghìn), lớp đơn vị là 840 (tám trăm bốn mươi)."
-                },
-                {
-                    sub: "Tiếng Việt (Thế giới tuổi thơ)",
-                    q: "Trong bài đọc 'Thanh âm của gió', bạn nhỏ cảm nhận được điều gì đặc biệt từ thiên nhiên?",
-                    opts: ["Âm thanh diệu kỳ của tiếng gió qua kẽ lá", "Tiếng mưa rơi rào rạt trên mái nhà", "Tiếng sóng biển vỗ rì rào", "Tiếng hót của các loài chim"],
-                    ans: 0,
-                    exp: "Bài đọc miêu tả cảm nhận tinh tế của bạn nhỏ về âm thanh thanh bình của tiếng gió thiên nhiên quê hương."
-                },
-                {
-                    sub: "Tiếng Anh (Global Success Starter)",
-                    q: "Choose the correct phrase to complete: 'Nice to ______ you again!'",
-                    opts: ["meet", "look", "listen", "read"],
-                    ans: 0,
-                    exp: "Cấu trúc chào hỏi quen thuộc khi gặp lại bạn bè: 'Nice to meet you again!' (Rất vui được gặp lại bạn!)."
-                }
-            ];
-
-            document.getElementById("quizModal").classList.remove("hidden");
-            loadQuestion();
-        }
-
-        function loadQuestion() {
-            let item = quizData[currentQIndex];
-            document.getElementById("quizHeader").textContent = `TUẦN ${currentWeek} · CÂU ${currentQIndex + 1}/${quizData.length} [${item.sub}]`;
-            document.getElementById("qText").textContent = item.q;
-            document.getElementById("explanationBox").classList.add("hidden");
-            document.getElementById("nextBtn").classList.add("hidden");
-            document.getElementById("submitBtn").classList.add("hidden");
-
-            let optsContainer = document.getElementById("optionsList");
-            optsContainer.innerHTML = "";
-
-            item.opts.forEach((opt, idx) => {
-                let b = document.createElement("button");
-                b.className = "w-full text-left p-3.5 rounded-xl bg-slate-900/90 border border-slate-700/80 hover:border-cyan-400 font-semibold text-sm transition text-slate-200";
-                b.onclick = () => selectOption(idx, b);
-                b.textContent = `${String.fromCharCode(65 + idx)}. ${opt}`;
-                optsContainer.appendChild(b);
-            });
-        }
-
-        function selectOption(idx, btnEl) {
-            let item = quizData[currentQIndex];
-            let allBtns = document.getElementById("optionsList").children;
-            for (let b of allBtns) b.disabled = true;
-
-            let exp = document.getElementById("explanationBox");
-            exp.classList.remove("hidden");
-
-            if (idx === item.ans) {
-                btnEl.className = "w-full text-left p-3.5 rounded-xl bg-emerald-600/90 border-2 border-emerald-300 font-bold text-sm text-white";
-                exp.innerHTML = `<b class="text-emerald-300"><i class="fa-solid fa-circle-check"></i> CHÍNH XÁC!</b> ${item.exp}`;
-                quizScore += 10;
-            } else {
-                btnEl.className = "w-full text-left p-3.5 rounded-xl bg-rose-600/90 border-2 border-rose-300 font-bold text-sm text-white";
-                allBtns[item.ans].className = "w-full text-left p-3.5 rounded-xl bg-emerald-600/90 border-2 border-emerald-300 font-bold text-sm text-white";
-                exp.innerHTML = `<b class="text-rose-300"><i class="fa-solid fa-circle-xmark"></i> CHƯA ĐÚNG!</b> ${item.exp}`;
-            }
-
-            if (currentQIndex < quizData.length - 1) {
-                document.getElementById("nextBtn").classList.remove("hidden");
-            } else {
-                document.getElementById("submitBtn").classList.remove("hidden");
-            }
-        }
-
-        function nextQuestion() {
-            currentQIndex++;
-            loadQuestion();
-        }
-
-        function submitQuiz() {
-            let payload = {
-                recordId: "tx_" + Date.now(),
-                name: currentStudent,
-                className: "5A3",
-                week: currentWeek,
-                subject: "Tổng hợp 3 môn",
-                correct: Math.floor(quizScore / 10),
-                wrong: quizData.length - Math.floor(quizScore / 10),
-                total: quizData.length,
-                score: quizScore,
-                durationSec: 120,
-                timestamp: new Date().toISOString()
-            };
-
-            fetch(SCRIPT_URL, {
-                method: "POST",
-                headers: { "Content-Type": "text/plain;charset=utf-8" },
-                body: JSON.stringify(payload)
-            }).then(() => {
-                alert(`🎉 Chúc mừng ${currentStudent} đã hoàn thành Tuần ${currentWeek} với ${quizScore} điểm! Điểm số đã đồng bộ về Bảng vàng 5A3 Nam An Phụ.`);
-                closeQuizModal();
-                onSelectStudent(currentStudent);
-            }).catch(() => {
-                alert("Đã lưu điểm trên máy! Hệ thống sẽ tự động đồng bộ về Google Sheets khi có kết nối.");
-                closeQuizModal();
-            });
-        }
-
-        function closeQuizModal() { document.getElementById("quizModal").classList.add("hidden"); }
-        function openAdminModal() { document.getElementById("adminModal").classList.remove("hidden"); }
-        function closeAdminModal() { document.getElementById("adminModal").classList.add("hidden"); }
-
-        function loginAdmin() {
-            let pass = document.getElementById("adminPass").value;
-            if (pass === "5A3GV") {
-                alert("Đăng nhập Quản trị Giáo viên thành công! Cô có thể xem kết quả toàn lớp trên Google Sheets.");
-                closeAdminModal();
-            } else {
-                alert("Mật khẩu không đúng! (Mật khẩu mặc định: 5A3GV)");
-            }
-        }
+    function storageKey(){return STORAGE_PREFIX+activeStudent;}
+    function readProgress(){
+      if(!activeStudent)return {records:[]};
+      try{return JSON.parse(localStorage.getItem(storageKey()))||{records:[]};}
+      catch(_){return {records:[]};}
+    }
+    function writeProgress(data){localStorage.setItem(storageKey(),JSON.stringify(data));}
+    function updateDashboard(){
+      const data=readProgress();
+      const records=data.records||[];
+      const completed=new Set(records.map(r=>r.week));
+      const total=records.reduce((sum,r)=>sum+r.score,0);
+      const avg=records.length?(total/records.length).toFixed(1):"—";
+      document.getElementById("stars").textContent=(total/10|0)+" ⭐";
+      document.getElementById("completed").textContent=completed.size+" / 35";
+      document.getElementById("average").textContent=avg;
+      document.getElementById("attempts").textContent=records.length;
+      const rank=total>=300?["💎","Đại sứ vũ trụ"]:total>=150?["🥇","Phi hành gia xuất sắc"]:total>=50?["🥈","Phi hành gia tiên phong"]:["🌟","Phi hành gia tập sự"];
+      document.getElementById("rankIcon").textContent=rank[0];
+      document.getElementById("rankTitle").textContent=activeStudent?rank[1]:"Phi hành gia tập sự";
+      document.getElementById("rankHint").textContent=activeStudent?"Mã của em: "+activeStudent:"Chọn mã học sinh để xem tiến độ.";
+      renderPlan();
+    }
+    function renderPlan(){
+      const completed=new Set((readProgress().records||[]).map(r=>r.week));
+      planetGrid.replaceChildren();
+      for(let week=1;week<=35;week++){
+        const button=document.createElement("button");
+        const available=week===1;
+        button.type="button";
+        button.className="planet"+(completed.has(week)?" done":available?" available":"");
+        button.disabled=!activeStudent;
+        button.innerHTML='<span class="symbol">'+(completed.has(week)?"🪐":available?"🚀":"🌍")+'</span><strong>Tuần '+week+'</strong><small>'+(completed.has(week)?"Đã hoàn thành":available?"Bài mẫu":"Đang chuẩn bị")+'</small>';
+        button.addEventListener("click",()=>available?startQuiz(week):showInfo(week));
+        planetGrid.appendChild(button);
+      }
+    }
+    function showInfo(week){
+      document.getElementById("infoTitle").textContent="Tuần "+week+" · Nội dung đang được chuẩn bị";
+      document.getElementById("infoText").textContent="Bản mã nguồn cũ chỉ chứa bộ câu hỏi mẫu của tuần 1. Để tránh giao sai bài hoặc lặp lại câu hỏi không đúng chương trình, tuần "+week+" đang được để ở trạng thái chờ bổ sung nội dung đã được giáo viên xác nhận.";
+      infoModal.hidden=false;
+    }
+    function startQuiz(week){
+      if(!activeStudent){alert("Em hãy chọn mã học sinh trước nhé!");return;}
+      activeWeek=week;questionIndex=0;correctCount=0;quizModal.hidden=false;renderQuestion();
+    }
+    function renderQuestion(){
+      answered=false;
+      const item=quiz[questionIndex];
+      document.getElementById("quizTitle").textContent="Tuần "+activeWeek+" · "+item.subject;
+      document.getElementById("quizProgress").textContent="Câu "+(questionIndex+1)+" / "+quiz.length;
+      document.getElementById("questionText").textContent=item.question;
+      document.getElementById("feedback").hidden=true;
+      const answers=document.getElementById("answers");answers.replaceChildren();
+      item.options.forEach((label,index)=>{
+        const button=document.createElement("button");button.type="button";button.className="answer";button.textContent=String.fromCharCode(65+index)+". "+label;
+        button.addEventListener("click",()=>chooseAnswer(index,button));answers.appendChild(button);
+      });
+      const next=document.getElementById("nextQuestion");next.disabled=true;next.textContent=questionIndex===quiz.length-1?"Hoàn thành bài":"Câu tiếp theo";
+    }
+    function chooseAnswer(index,button){
+      if(answered)return;answered=true;
+      const item=quiz[questionIndex];const all=[...document.querySelectorAll(".answer")];
+      all.forEach(b=>b.disabled=true);
+      const feedback=document.getElementById("feedback");feedback.hidden=false;
+      if(index===item.answer){correctCount++;button.classList.add("correct");feedback.textContent="Chính xác! "+item.explanation;}
+      else{button.classList.add("wrong");all[item.answer].classList.add("correct");feedback.textContent="Chưa đúng. "+item.explanation;}
+      document.getElementById("nextQuestion").disabled=false;
+    }
+    function finishQuiz(){
+      const data=readProgress();data.records=data.records||[];
+      const score=correctCount*10;
+      data.records.push({week:activeWeek,score:score,correct:correctCount,total:quiz.length,completedAt:new Date().toISOString()});
+      writeProgress(data);quizModal.hidden=true;updateDashboard();
+      alert("Em đã hoàn thành bài mẫu tuần 1 với "+score+" điểm. Tiến độ đã lưu trên thiết bị này.");
+    }
+    document.getElementById("nextQuestion").addEventListener("click",()=>{
+      if(!answered)return;
+      if(questionIndex<quiz.length-1){questionIndex++;renderQuestion();}
+      else finishQuiz();
+    });
+    document.getElementById("closeQuiz").addEventListener("click",()=>quizModal.hidden=true);
+    document.getElementById("closeInfo").addEventListener("click",()=>infoModal.hidden=true);
+    studentSelect.addEventListener("change",()=>{activeStudent=studentSelect.value;updateDashboard();});
+    updateDashboard();
+  </script>
+</body>
+</html>
